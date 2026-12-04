@@ -10,7 +10,8 @@ import time
 from pathlib import Path
 
 from . import params, patch
-from .sysex import (DEFAULT_DEVICE_ID, IDENTITY_FAMILY, IDENTITY_REQUEST, dt1, fmt,
+from .sysex import (DEFAULT_DEVICE_ID, IDENTITY_FAMILY, IDENTITY_REQUEST, add_addr, dt1, fmt,
+                    int_to_addr,
                     parse_addr, parse_dt1, rq1)
 
 NOTE_RE = re.compile(r"^([A-Ga-g])([#b]?)(-?\d+)$")
@@ -217,14 +218,23 @@ def cmd_read(args):
         sec = params.SECTIONS.get(sec_name)
         if sec is None:
             raise SystemExit(f"unknown section {sec_name!r}; known: {', '.join(params.SECTIONS)}")
-        size = sec.total_size or max(p.offset + p.size for p in sec.params)
-        data = _request(args, sec.base, size)
-        if data is None:
+        mem: dict[int, int] = {}  # section offset -> byte
+        complete = True
+        for off, size in sec.read_blocks():
+            data = _request(args, add_addr(sec.base, int_to_addr(off)), size)
+            if data is None:
+                complete = False
+                continue
+            if len(data) < size:
+                print(f"# {sec_name}: no complete reply at +{off:04X} ({len(data)}/{size} bytes)",
+                      file=sys.stderr)
+                complete = False
+                continue
+            mem.update({off + i: b for i, b in enumerate(data)})
+        if not complete:
             continue
-        if len(data) < size:
-            print(f"# {sec_name}: no complete reply ({len(data)}/{size} bytes)", file=sys.stderr)
-            continue
-        result[sec_name] = {p.name: p.decode(data[p.offset:p.offset + p.size]) for p in sec.params}
+        result[sec_name] = {p.name: p.decode([mem[p.offset + i] for i in range(p.size)])
+                            for p in sec.params}
     if args.dry_run:
         return
     if args.json:

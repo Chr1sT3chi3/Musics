@@ -1,10 +1,9 @@
 """Named JD-XA parameters and their SysEx addresses.
 
 Every address and range here was read from Roland's "JD-XA MIDI Implementation"
-v1.00 (May 13, 2015). Only parameters confirmed in that document are named.
-Anything else (in particular the Analog and Digital *tone* parameters:
-oscillators, filter, envelopes, LFO) can still be sent with a raw address in a
-patch file, or discovered with `jdxa get`.
+v1.00 (May 13, 2015). The tone tables (oscillators, filter, envelopes, LFO,
+MFX) are in tone_params.py. Anything not named can still be sent with a raw
+address in a patch file, or read with `jdxa get`.
 
 Values in patch files use the units the synth shows on screen ("display"
 values, e.g. pan -64..63, receive channel 1..16). The tool converts them to the
@@ -14,65 +13,10 @@ raw byte values the synth expects.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Sequence
 
-from .sysex import add_addr, from_nibbles, to_nibbles
-
-
-@dataclass(frozen=True)
-class Param:
-    name: str
-    offset: int                 # byte offset inside its section (7-bit layout)
-    raw_min: int
-    raw_max: int
-    display_offset: int = 0     # display = raw - display_offset
-    nibbles: int = 0            # 0 = one plain byte; N = N nibbled bytes
-    scale: float = 1            # display = (raw - display_offset) / scale
-    choices: tuple[str, ...] = ()  # names for raw values 0..n
-    text_len: int = 0           # >0 for ASCII text parameters
-    note: str = ""
-
-    @property
-    def size(self) -> int:
-        if self.text_len:
-            return self.text_len
-        return self.nibbles or 1
-
-    def encode(self, value) -> list[int]:
-        """Display value (or choice name / text) -> raw data bytes."""
-        if self.text_len:
-            s = str(value)[: self.text_len].ljust(self.text_len)
-            raw = [ord(c) for c in s]
-            if any(not 32 <= r <= 127 for r in raw):
-                raise ValueError(f"{self.name}: only plain ASCII characters are allowed")
-            return raw
-        if self.choices and isinstance(value, str):
-            key = value.strip().upper()
-            names = [c.upper() for c in self.choices]
-            if key not in names:
-                raise ValueError(f"{self.name}: {value!r} is not one of {', '.join(self.choices)}")
-            raw = names.index(key)
-        elif isinstance(value, bool):
-            raw = int(value)
-        else:
-            raw = round(float(value) * self.scale) + self.display_offset
-        if not self.raw_min <= raw <= self.raw_max:
-            lo = self.decode_raw(self.raw_min)
-            hi = self.decode_raw(self.raw_max)
-            raise ValueError(f"{self.name}: {value} is outside {lo}..{hi}")
-        return to_nibbles(raw, self.nibbles) if self.nibbles else [raw]
-
-    def decode_raw(self, raw: int):
-        if self.choices and 0 <= raw < len(self.choices):
-            return self.choices[raw]
-        v = (raw - self.display_offset) / self.scale
-        return int(v) if float(v).is_integer() else v
-
-    def decode(self, data: Sequence[int]):
-        if self.text_len:
-            return "".join(chr(b) for b in data).rstrip()
-        raw = from_nibbles(data) if self.nibbles else data[0]
-        return self.decode_raw(raw)
+from .params_base import Param
+from .sysex import add_addr
+from . import tone_params as tp
 
 
 @dataclass
@@ -82,10 +26,18 @@ class Section:
     params: list[Param]
     total_size: int | None = None  # from the doc's "Total Size", if known
     note: str = ""
+    # For sections made of several address blocks: [(offset, size), ...]
+    blocks: list[tuple[int, int]] | None = None
     by_name: dict[str, Param] = field(init=False)
 
     def __post_init__(self):
         self.by_name = {p.name: p for p in self.params}
+
+    def read_blocks(self) -> list[tuple[int, int]]:
+        if self.blocks:
+            return self.blocks
+        size = self.total_size or max(p.offset + p.size for p in self.params)
+        return [(0, size)]
 
     def address_of(self, p: Param) -> tuple[int, int, int, int]:
         return add_addr(self.base, (0, 0, p.offset >> 7, p.offset & 0x7F))
@@ -140,6 +92,7 @@ PROGRAM_PART = [
     Param("velocity_fade_upper", 0x24, 0, 127),
     Param("mute", 0x25, 0, 1, choices=("OFF", "MUTE")),
     Param("vocoder_send", 0x2B, 0, 1, choices=OFF_ON),
+    Param("reverb_send", 0x2F, 0, 127, note="same as CC91"),
 ]
 
 REVERB = [
@@ -204,12 +157,10 @@ SECTIONS: dict[str, Section] = {
 }
 for _i, _name in enumerate(PART_NAMES):
     # Program Part blocks are at 00 20 00 .. 00 27 00 inside the program.
-    # Total size not retrieved from the doc, so reads use the known span.
-    SECTIONS[_name] = Section(_name, _p(0x20 + _i),
-                              PROGRAM_PART, None)
+    SECTIONS[_name] = Section(_name, _p(0x20 + _i), PROGRAM_PART, 0x4F)
 
-# Temporary Tone blocks (the sound of each part). Base addresses are verified;
-# the parameter tables inside them are NOT yet confirmed, so no names here.
+# Temporary Tone blocks: the sound of each part. A tone block holds either a
+# SuperNATURAL (digital) tone at +01 00 00 or an Analog tone at +02 00 00.
 TEMP_TONE_BASE = {
     "analog1": (0x19, 0x00, 0x00, 0x00),
     "analog2": (0x19, 0x20, 0x00, 0x00),
@@ -220,6 +171,25 @@ TEMP_TONE_BASE = {
     "digital3": (0x1A, 0x40, 0x00, 0x00),
     "digital4": (0x1A, 0x60, 0x00, 0x00),
 }
+MFX_SIZE = (0x01 << 7) | 0x11  # Total Size 00 00 01 11
+
+for _name, _base in TEMP_TONE_BASE.items():
+    if _name.startswith("analog"):
+        tone = add_addr(_base, (0, 0x02, 0, 0))
+        SECTIONS[f"{_name}_tone"] = Section(
+            f"{_name}_tone", tone, tp.ANALOG_TONE,
+            blocks=[(0x0000, 0x4E), (0x0080, 0x65)])  # Common, Partial
+    else:
+        tone = add_addr(_base, (0, 0x01, 0, 0))
+        SECTIONS[f"{_name}_tone"] = Section(
+            f"{_name}_tone", tone, tp.DIGITAL_TONE,
+            blocks=[(0x0000, 0x40), (0x50 << 7, 0x25)])  # Common, Modify
+        for _k in range(3):
+            SECTIONS[f"{_name}_partial{_k + 1}"] = Section(
+                f"{_name}_partial{_k + 1}", add_addr(tone, (0, 0, 0x20 + _k, 0)),
+                tp.DIGITAL_PARTIAL, 0x3D)
+    SECTIONS[f"{_name}_mfx"] = Section(f"{_name}_mfx", add_addr(tone, (0, 0, 0x02, 0)),
+                                       tp.TONE_MFX, MFX_SIZE)
 
 
 def find(path: str) -> tuple[Section, Param]:

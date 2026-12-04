@@ -6,8 +6,8 @@ Values here come from Roland's "JD-XA MIDI Implementation" v1.00 (May 13, 2015):
     RQ1 (data request): F0 41 dev 00 00 00 0F 11 aa bb cc dd ss tt uu vv sum F7
 
 Addresses and sizes are 4 bytes, each byte 7-bit (00H-7FH). The checksum is
-the standard Roland one: the value that makes (address + data + checksum) a
-multiple of 128.
+Roland's, as described on p. 20 of that document: the value that makes
+(address + data + checksum) a multiple of 128.
 """
 
 from __future__ import annotations

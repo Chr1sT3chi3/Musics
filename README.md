@@ -46,6 +46,7 @@ jdxa identity     # should print "JD-XA confirmed" and the Device ID
 jdxa note C4 E4 G4                       # you should hear a chord (MIDI channel 1)
 jdxa set program.level 80 -v             # program level drops to 80
 jdxa read program                        # prints the current program's name, level, tempo...
+jdxa read analog1_tone                   # prints analog part 1's oscillators, filter, envelopes...
 jdxa send patches/example-warm-pad.yaml -v
 ```
 
@@ -93,31 +94,43 @@ raw:
   - { address: "18 00 00 0C", data: [100] }
 ```
 
-Sections: `program`, `reverb`, `delay`, `vocoder`, `tfx1`, `tfx2`,
-`analog1`-`analog4`, `digital1`-`digital4` (part settings), `setup`, `system`.
+Sections:
+
+| Section | What it holds |
+| --- | --- |
+| `program` | name, level, tempo, mic and poly stack settings |
+| `reverb`, `delay`, `vocoder`, `tfx1`, `tfx2` | program effects |
+| `analog1`-`analog4`, `digital1`-`digital4` | part settings: level, pan, channel, offsets |
+| `analog1_tone`-`analog4_tone` | the analog sound: OSC 1/2, AUX, filter, amp, envelopes, LFO 1/2, mod LFO, matrix |
+| `digital1_tone`-`digital4_tone` | digital tone common: level, mono, unison, portamento, partial on/off |
+| `digital1_partial1`-`digital4_partial3` | each digital partial: OSC, filter, amp, envelopes, LFOs |
+| `analog1_mfx`-`digital4_mfx` | each part's tone MFX |
+| `setup`, `system` | selected program, master level, key shift |
+
+Run `jdxa params analog1_tone` (or any section) to see every name, its address and
+its range or choices.
 Patches edit the temporary (currently loaded) program; nothing is saved until you
 press WRITE on the synth.
 
 ### What has been verified
 
-The SysEx format and addresses come from Roland's *JD-XA MIDI Implementation*
-v1.00 (May 13, 2015):
+All addresses, ranges and choice lists come from Roland's *JD-XA MIDI
+Implementation* v1.00 (May 13, 2015), including the worked checksum example on
+its page 20, which is one of the tests. Header `F0 41 <dev> 00 00 00 0F`,
+DT1 = `12H`, RQ1 = `11H`, Device ID 17 = `10H`.
 
-- Header `F0 41 <dev> 00 00 00 0F`, DT1 = `12H`, RQ1 = `11H`, Device ID 10H-1FH (17-32 on screen).
-- Identity reply `F0 7E dev 06 02 41 0F 03 ...`.
-- Addresses of Setup, System, Temporary Program and its Common, Reverb, Delay,
-  Vocoder, TFX and Part blocks, with the parameter ranges used here.
+The tone sections live in the temporary tone blocks: analog part *n* at
+`19 x2 00 00` and digital part *n* at `1A x1 00 00` (x = 0, 2, 4, 6).
 
-Not yet verified, so not given names in the tool:
+A few tone parameters have no name in Roland's document (for example analog
+tone common 00 11, 00 14, 00 16 and partial 00 0A, 00 16, 00 53), so the tool
+doesn't name them either. Their addresses can still be set with `raw:` entries.
 
-- The **tone** parameters (oscillators, filter, envelopes, LFO for the analog
-  parts; partials for the digital parts). The temporary tone blocks start at
-  `19 00 00 00` (analog 1), `19 20 00 00`, `19 40 00 00`, `19 60 00 00`, and
-  `1A 00 00 00` (digital 1) to `1A 60 00 00`, but the tables inside them still
-  need checking. Use `raw:` entries or `jdxa get` to work with them meanwhile.
-- The checksum is Roland's standard one (the same in every Roland MIDI
-  implementation); the JD-XA document's own checksum page wasn't read.
-- The default Device ID (17) is Roland's usual default; `jdxa identity` shows the real one.
+One inconsistency in Roland's document: the checksum example on page 20 calls
+`18 00 02 00` "Reverb Type", but the Program Reverb table puts the reverb switch
+there and the type at `18 00 02 01`. The tool follows the table.
+
+Nothing has been tested against a real JD-XA yet.
 
 ### Running the tests
 

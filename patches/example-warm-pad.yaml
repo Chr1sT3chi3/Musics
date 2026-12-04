@@ -28,6 +28,24 @@ analog1:
   release_offset: 35    # longer release
   portamento: OFF
 
+analog1_tone:           # the sound itself: oscillators, filter, envelopes, LFO
+  osc1_waveform: SAW
+  osc2_waveform: PW-SQR
+  osc2_pitch_fine: 7    # slight detune for width
+  osc1_level: 110
+  osc2_level: 100
+  filter_type: LPF2
+  filter_cutoff: 64
+  filter_resonance: 20
+  filter_env_attack_time: 70
+  filter_env_depth: 18
+  amp_env_attack_time: 60
+  amp_env_sustain_level: 110
+  amp_env_release_time: 80
+  lfo1_shape: TRI
+  lfo1_rate: 30
+  lfo1_pitch_depth: 3   # gentle vibrato
+
 analog2:
   level: 95
   pan: 12
