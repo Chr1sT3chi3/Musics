@@ -1,0 +1,43 @@
+# Example JD-XA patch. Send it with:  jdxa send patches/example-warm-pad.yaml
+# Values are what the synth shows on screen. List every named parameter with:  jdxa params
+#
+# This edits the program currently loaded on the synth (the "temporary" program).
+# Nothing is stored until you press WRITE on the JD-XA, so it is safe to experiment.
+
+name: Warm Pad          # up to 12 characters
+
+program:
+  level: 100
+  tempo: 96             # BPM
+
+reverb:
+  switch: ON
+  level: 90
+
+delay:
+  switch: ON
+  level: 40
+
+analog1:
+  level: 110
+  pan: -12              # -64 (left) .. +63 (right)
+  octave_shift: 0
+  cutoff_offset: -8     # darker than the tone's own setting
+  resonance_offset: 6
+  attack_offset: 30     # slower attack
+  release_offset: 35    # longer release
+  portamento: OFF
+
+analog2:
+  level: 95
+  pan: 12
+  octave_shift: -1
+  cutoff_offset: -15
+  attack_offset: 30
+  release_offset: 35
+
+# Addresses that have no name yet can be written directly:
+# raw:
+#   - address: "18 00 00 0C"   # Program Level
+#     data: [100]
+#     label: program level via raw address
