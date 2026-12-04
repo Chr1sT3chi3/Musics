@@ -131,3 +131,63 @@ def test_raw_entries():
                                  {"address": "19 00 00 10", "value": 300, "nibbles": 4}]})
     assert w[0][:2] == ((0x19, 0, 0, 5), [64])
     assert w[1][1] == [0, 1, 2, 0xC]
+
+
+def test_checksum_example_from_jdxa_manual():
+    # The worked example on p. 20 of the JD-XA MIDI Implementation, byte for byte.
+    assert dt1(parse_addr("18 00 02 00"), [0x02]) == [
+        0xF0, 0x41, 0x10, 0x00, 0x00, 0x00, 0x0F, 0x12, 0x18, 0x00, 0x02, 0x00, 0x02, 0x64, 0xF7]
+
+
+def test_tone_addresses():
+    cases = {
+        "analog1_tone.name": (0x19, 0x02, 0x00, 0x00),
+        "analog1_tone.portamento_time": (0x19, 0x02, 0x00, 0x10),
+        "analog1_tone.lfo1_shape": (0x19, 0x02, 0x01, 0x00),
+        "analog1_tone.osc1_waveform": (0x19, 0x02, 0x01, 0x2A),
+        "analog1_tone.filter_cutoff": (0x19, 0x02, 0x01, 0x47),
+        "analog1_tone.amp_env_release_time": (0x19, 0x02, 0x01, 0x5B),
+        "analog2_tone.filter_cutoff": (0x19, 0x22, 0x01, 0x47),
+        "analog4_mfx.mfx_type": (0x19, 0x62, 0x02, 0x00),
+        "digital1_tone.tone_level": (0x1A, 0x01, 0x00, 0x0C),
+        "digital1_tone.envelope_loop_mode": (0x1A, 0x01, 0x50, 0x04),
+        "digital1_partial1.osc_wave": (0x1A, 0x01, 0x20, 0x00),
+        "digital2_partial3.filter_cutoff": (0x1A, 0x21, 0x22, 0x0C),
+        "digital1_partial1.wave_number": (0x1A, 0x01, 0x20, 0x35),
+        "digital1_mfx.mfx_parameter_32": (0x1A, 0x01, 0x03, 0x0D),
+        "analog1.reverb_send": (0x18, 0x00, 0x20, 0x2F),
+    }
+    for path, addr in cases.items():
+        sec, p = params.find(path)
+        assert sec.address_of(p) == addr, path
+
+
+def test_tone_values():
+    _, p = params.find("analog1_tone.filter_cutoff_keyfollow")
+    assert p.encode(-100) == [54] and p.encode(0) == [64] and p.encode(100) == [74]
+    _, p = params.find("analog1_tone.lfo1_tempo_sync_note")
+    assert p.encode("1/4") == [11] and p.encode(16) == [0]
+    _, p = params.find("analog1_tone.osc1_waveform")
+    assert p.encode("pw-sqr") == [2]
+    _, p = params.find("digital1_tone.ring_switch")  # OFF, ---, ON
+    assert p.encode(True) == [2] and p.encode(False) == [0]
+    _, p = params.find("digital1_partial1.wave_gain")
+    assert p.encode(0) == [1] and p.encode("+12") == [3]
+    _, p = params.find("digital1_partial1.amp_pan")
+    assert p.encode(-64) == [0] and p.encode(63) == [127]
+
+
+def test_yaml_on_off_booleans():
+    import yaml
+    data = yaml.safe_load("analog1_tone:\n  osc_sync_switch: ON\n  unison_switch: OFF\n")
+    w = patch.to_writes(data)
+    assert [x[1] for x in w] == [[1], [0]]
+
+
+def test_read_blocks_cover_all_params():
+    for name, sec in params.SECTIONS.items():
+        covered = set()
+        for off, size in sec.read_blocks():
+            covered.update(range(off, off + size))
+        for p in sec.params:
+            assert all(p.offset + i in covered for i in range(p.size)), (name, p.name)
