@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jdxa"
+version = "0.1.0"
+description = "Send notes, CCs and SysEx patches to a Roland JD-XA over MIDI"
+requires-python = ">=3.9"
+dependencies = ["mido>=1.3", "python-rtmidi>=1.5", "PyYAML>=6.0"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+jdxa = "jdxa.cli:main"
+
+[tool.setuptools]
+packages = ["jdxa"]
