@@ -1,0 +1,71 @@
+# Neon Rain demo: an ORIGINAL 30-second phrase (8 bars of 4/4 at 64 BPM) written
+# to show off the four parts of neon-rain.yaml. It is not based on any existing song.
+#
+#   jdxa play patches/neon-rain/demo.yaml            # sends the patch, then plays
+#   jdxa play patches/neon-rain/demo.yaml --no-patch # notes only
+#   jdxa play patches/neon-rain/demo.yaml -n         # print the timeline, send nothing
+#
+# Harmony (D minor): Dm(add9) | Bbmaj7 | Gm9 | Asus4 -> A, two bars each.
+# Each note is [start beat, note or [chord], length in beats, optional velocity].
+# Beat 0 is the downbeat of bar 1; bar N starts at beat 4*(N-1).
+
+tempo: 64
+patch: neon-rain.yaml
+
+tracks:
+  - name: Glass Fog pad
+    channel: 3
+    velocity: 80
+    notes:
+      - [0,  [D3, A3, E4, F4], 8]
+      - [8,  [Bb2, F3, A3, D4], 8]
+      - [16, [G2, D3, F3, A3, Bb3], 8]
+      - [24, [A2, D3, E3, A3], 4]
+      - [28, [A2, "C#3", E3, A3], 4]
+
+  - name: Undertow bass
+    channel: 2
+    velocity: 92
+    notes:
+      - [0,  D2, 8]
+      - [8,  Bb1, 8]
+      # second half: the bass starts to pulse on every beat
+      - [16, G1, 0.9]
+      - [17, G1, 0.9]
+      - [18, G1, 0.9]
+      - [19, G1, 0.9]
+      - [20, G1, 0.9]
+      - [21, G1, 0.9]
+      - [22, G1, 0.9]
+      - [23, G1, 0.9]
+      - [24, A1, 0.9]
+      - [25, A1, 0.9]
+      - [26, A1, 0.9]
+      - [27, A1, 0.9]
+      - [28, A1, 4, 100]
+
+  - name: Brass Swell
+    channel: 1
+    velocity: 96
+    notes:
+      # enters in bar 3; the slow filter envelope makes each chord bloom
+      - [8,  [F3, A3, D4], 8]
+      - [16, [F3, Bb3, D4], 8, 104]
+      - [24, [E3, A3, D4], 4, 110]
+      - [28, [E3, A3, "C#4"], 4, 118]
+
+  - name: Ion Bell
+    channel: 4
+    velocity: 84
+    notes:
+      - [4,    A4, 2]
+      - [6,    E5, 2]
+      - [8,    D5, 3]
+      - [11,   F5, 1]
+      - [12,   E5, 4]
+      - [20,   A5, 1.5, 92]
+      - [21.5, G5, 0.5, 76]
+      - [22,   F5, 2]
+      - [24,   E5, 2]
+      - [26,   D5, 2]
+      - [28,   "C#5", 4, 96]

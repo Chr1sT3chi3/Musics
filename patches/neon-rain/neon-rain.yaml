@@ -1,0 +1,238 @@
+# Neon Rain: a dark, cinematic synth program in the style of late-70s/80s
+# film-score synths (big brassy swells, wide detuned pads, deep bass, glassy bells).
+# Original sound design; not a copy of any existing patch or recording.
+#
+#   jdxa send patches/neon-rain/neon-rain.yaml -v      # load the sound
+#   jdxa play patches/neon-rain/demo.yaml              # load it and play the 30 s demo
+#
+# It edits the temporary program only. Press WRITE on the JD-XA to keep it.
+#
+# Parts and MIDI channels (play each from a DAW, or pick the part on the synth):
+#   ch 1  analog 1   "Brass Swell"  two detuned saws, slow filter swell, vibrato
+#   ch 2  analog 2   "Undertow"     sub bass: saw + square an octave down, drive
+#   ch 3  digital 1  "Glass Fog"    super-saw pad with slow drifting filter
+#   ch 4  digital 2  "Ion Bell"     sine + bright overtone, fast decay, long tail
+# Analog 3-4 and digital 3-4 are muted so only these four sound.
+
+name: Neon Rain
+
+program:
+  level: 100
+  tempo: 64            # 8 bars of 4/4 at 64 BPM = 30 seconds
+
+reverb:
+  switch: ON
+  level: 110           # lots of space is most of this style
+
+delay:
+  switch: ON
+  level: 45
+
+# --- Part settings ------------------------------------------------------------
+
+analog1:
+  receive_channel: 1
+  level: 105
+  pan: -10
+  octave_shift: 0
+  reverb_send: 100
+  mute: OFF
+
+analog2:
+  receive_channel: 2
+  level: 112
+  pan: 0
+  octave_shift: 0
+  reverb_send: 25      # keep the low end dry and tight
+  mute: OFF
+
+digital1:
+  receive_channel: 3
+  level: 92
+  pan: 8
+  reverb_send: 120
+  mute: OFF
+
+digital2:
+  receive_channel: 4
+  level: 88
+  pan: 18
+  reverb_send: 127
+  mute: OFF
+
+analog3: { mute: MUTE }
+analog4: { mute: MUTE }
+digital3: { mute: MUTE }
+digital4: { mute: MUTE }
+
+# --- Analog 1: Brass Swell ----------------------------------------------------
+
+analog1_tone:
+  name: Brass Swell
+  unison_switch: OFF
+  legato_switch: OFF
+  osc1_waveform: SAW
+  osc1_pitch_fine: -6
+  osc1_level: 115
+  osc2_waveform: SAW
+  osc2_pitch_fine: 7          # detune against OSC 1 for a thick, beating tone
+  osc2_level: 110
+  osc_sync_switch: OFF
+  osc_ring_switch: OFF
+  osc_cross_modulation_depth: 0
+  aux_level: 6                # a breath of noise
+  aux_source: PINK
+  filter_type: LPF2
+  filter_cutoff: 42
+  filter_cutoff_keyfollow: 40
+  filter_resonance: 18
+  filter_env_velocity_sens: 25 # play harder for a brighter blast
+  filter_env_attack_time: 78  # the slow "swell" that opens the brass
+  filter_env_decay_time: 90
+  filter_env_sustain_level: 70
+  filter_env_release_time: 85
+  filter_env_depth: 34
+  filter_drive: 20
+  amp_level: 110
+  amp_level_velocity_sens: 20
+  amp_env_attack_time: 45
+  amp_env_decay_time: 80
+  amp_env_sustain_level: 112
+  amp_env_release_time: 92
+  lfo1_shape: SIN
+  lfo1_rate: 38
+  lfo1_fade_time: 85          # vibrato creeps in on held chords
+  lfo1_pitch_destination: OSC1+2
+  lfo1_pitch_depth: 4
+  lfo1_key_trigger: ON
+
+# --- Analog 2: Undertow (bass) ------------------------------------------------
+
+analog2_tone:
+  name: Undertow
+  unison_switch: OFF
+  legato_switch: ON
+  portamento_switch: ON
+  portamento_time: 22
+  osc1_waveform: SAW
+  osc1_level: 120
+  osc2_waveform: SQR
+  osc2_pitch_coarse: -12      # square an octave below for weight
+  osc2_level: 105
+  aux_level: 0
+  filter_type: LPF3
+  filter_cutoff: 34
+  filter_cutoff_keyfollow: 20
+  filter_resonance: 12
+  filter_env_attack_time: 20
+  filter_env_decay_time: 70
+  filter_env_sustain_level: 40
+  filter_env_release_time: 60
+  filter_env_depth: 18
+  filter_drive: 45
+  amp_level: 118
+  amp_env_attack_time: 6
+  amp_env_decay_time: 70
+  amp_env_sustain_level: 115
+  amp_env_release_time: 55
+  lfo1_pitch_depth: 0
+  lfo1_filter_depth: 0
+  lfo2_shape: TRI
+  lfo2_rate: 8                # very slow filter breathing
+  lfo2_filter_depth: 6
+
+# --- Digital 1: Glass Fog (pad) -----------------------------------------------
+
+digital1_tone:
+  name: Glass Fog
+  tone_level: 110
+  mono_switch: OFF
+  unison_switch: OFF
+  partial1_switch: ON
+  partial2_switch: ON
+  partial3_switch: OFF
+  analog_feel: 40             # gentle pitch drift
+  tone_mfx_switch: OFF
+
+digital1_partial1:            # the wide super-saw body
+  osc_wave: SUPER-SAW
+  super_saw_detune: 70
+  osc_pitch: 0
+  filter_mode: LPF
+  filter_slope: -24
+  filter_cutoff: 58
+  filter_cutoff_keyfollow: 30
+  filter_resonance: 14
+  filter_env_attack_time: 95
+  filter_env_decay_time: 100
+  filter_env_sustain_level: 80
+  filter_env_release_time: 100
+  filter_env_depth: 16
+  amp_level: 100
+  amp_env_attack_time: 85
+  amp_env_decay_time: 90
+  amp_env_sustain_level: 120
+  amp_env_release_time: 105
+  amp_pan: -20
+  lfo_shape: TRI
+  lfo_rate: 14
+  lfo_filter_depth: 10        # slow drift in brightness
+  lfo_pan_depth: 12
+
+digital1_partial2:            # a softer saw an octave down, panned the other way
+  osc_wave: SAW
+  osc_pitch: -12
+  osc_detune: 9
+  filter_mode: LPF
+  filter_slope: -12
+  filter_cutoff: 46
+  filter_resonance: 8
+  amp_level: 82
+  amp_env_attack_time: 95
+  amp_env_decay_time: 90
+  amp_env_sustain_level: 118
+  amp_env_release_time: 108
+  amp_pan: 22
+  lfo_shape: SIN
+  lfo_rate: 10
+  lfo_pitch_depth: 2
+
+# --- Digital 2: Ion Bell ------------------------------------------------------
+
+digital2_tone:
+  name: Ion Bell
+  tone_level: 105
+  mono_switch: OFF
+  partial1_switch: ON
+  partial2_switch: ON
+  partial3_switch: OFF
+  tone_mfx_switch: OFF
+
+digital2_partial1:            # pure sine fundamental
+  osc_wave: SINE
+  osc_pitch: 0
+  filter_mode: BYPASS
+  amp_level: 110
+  amp_level_velocity_sens: 30
+  amp_env_attack_time: 0
+  amp_env_decay_time: 88
+  amp_env_sustain_level: 0
+  amp_env_release_time: 95
+  amp_pan: -8
+  lfo_shape: SIN
+  lfo_rate: 70
+  lfo_amp_depth: 4            # slight shimmer
+
+digital2_partial2:            # inharmonic-ish overtone an octave and a fifth up
+  osc_wave: TRI
+  osc_pitch: 19
+  osc_detune: 12
+  filter_mode: LPF
+  filter_cutoff: 100
+  amp_level: 62
+  amp_level_velocity_sens: 40
+  amp_env_attack_time: 0
+  amp_env_decay_time: 45      # the "ting" dies faster than the body
+  amp_env_sustain_level: 0
+  amp_env_release_time: 70
+  amp_pan: 14
