@@ -268,6 +268,32 @@ def cmd_build(args):
     print(f"Wrote {len(msgs)} message(s) to {out}")
 
 
+def cmd_play(args):
+    from . import sequence
+
+    seq = patch.load(args.file)
+    events = sequence.to_events(seq, note_number)
+    ppath = None if args.no_patch else sequence.patch_path(seq, args.file)
+    print(f"{args.file}: {len(events) // 2} notes, {sequence.duration(events):.1f} s"
+          + (f", patch {ppath}" if ppath else ""))
+    if args.dry_run:
+        for e in events:
+            print(f"{e.time:7.3f}s  ch{e.channel + 1:<2} {e.kind:8} {e.note:3} vel {e.velocity}")
+        return
+    if ppath:
+        args.file = str(ppath)
+        _send_all(args, _patch_messages(args))
+        time.sleep(0.5)  # let the synth settle after the parameter changes
+    with _out(args) as out:
+        def show(e):
+            if args.verbose:
+                print(f"{e.time:7.3f}s  ch{e.channel + 1:<2} {e.kind:8} {e.note}")
+        try:
+            sequence.play(out, events, show)
+        except KeyboardInterrupt:
+            print("Stopped.")
+
+
 def cmd_listen(args):
     from .midi_io import open_input
 
@@ -359,6 +385,12 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("file")
     p.add_argument("-o", "--output")
     p.set_defaults(func=cmd_build)
+
+    p = sub.add_parser("play", parents=[common],
+                       help="play a note sequence file (sends its patch first), e.g. `jdxa play patches/neon-rain/demo.yaml`")
+    p.add_argument("file")
+    p.add_argument("--no-patch", action="store_true", help="play the notes without sending the patch")
+    p.set_defaults(func=cmd_play)
 
     sub.add_parser("listen", parents=[common], help="print everything the synth sends"
                    ).set_defaults(func=cmd_listen)

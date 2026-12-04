@@ -71,6 +71,7 @@ to the commands, or put `device_id: <number>` in your patch files.
 | `jdxa read program reverb analog1` | Read sections and print them as a patch file |
 | `jdxa send my-patch.yaml` | Send a patch file |
 | `jdxa build my-patch.yaml -o my-patch.syx` | Convert a patch file to `.syx` (no synth needed) |
+| `jdxa play song.yaml` | Send a sequence's patch, then play its notes (Ctrl+C stops) |
 | `jdxa listen` | Print every MIDI message the synth sends (turn knobs to see them) |
 | `jdxa params [section]` | List named parameters, addresses and ranges |
 
@@ -111,6 +112,21 @@ Run `jdxa params analog1_tone` (or any section) to see every name, its address a
 its range or choices.
 Patches edit the temporary (currently loaded) program; nothing is saved until you
 press WRITE on the synth.
+
+### Sequences and the Neon Rain demo
+
+`patches/neon-rain/` holds a four-part program in a dark, cinematic, 80s
+film-synth style (brassy swell, super-saw pad, sub bass, glassy bell) and an
+original 30-second demo phrase that shows it off:
+
+```powershell
+jdxa play patches/neon-rain/demo.yaml -n   # print the note timeline, send nothing
+jdxa play patches/neon-rain/demo.yaml      # load the patch and play the demo
+```
+
+A sequence file lists tracks, each with a MIDI channel and notes written as
+`[start beat, note or [chord], length in beats, optional velocity]`. See
+[`jdxa/sequence.py`](jdxa/sequence.py) for the format.
 
 ### What has been verified
 
