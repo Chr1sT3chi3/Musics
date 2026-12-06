@@ -2,6 +2,10 @@
 
 Tools for designing sounds on a Roland JD-XA.
 
+New here? The [guide](docs/GUIDE.md) explains how the MIDI interface works (ports,
+notes and CC, Roland SysEx, addresses and checksums) and how to build new sounds
+as patch files and play them with `jdxa send` and `jdxa play`.
+
 ## `jdxa`: control the JD-XA from Windows or macOS
 
 A small command-line tool that talks to the JD-XA over USB MIDI. It can:
