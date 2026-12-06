@@ -2,7 +2,7 @@
 
 Tools for designing sounds on a Roland JD-XA.
 
-## `jdxa`: control the JD-XA from Windows
+## `jdxa`: control the JD-XA from Windows or macOS
 
 A small command-line tool that talks to the JD-XA over USB MIDI. It can:
 
@@ -36,9 +36,35 @@ A small command-line tool that talks to the JD-XA over USB MIDI. It can:
 
 Each new terminal: `cd musics` and `.\.venv\Scripts\Activate.ps1`, then use `jdxa`.
 
+### Setup on macOS (one time)
+
+1. **Install the JD-XA USB driver for macOS** from Roland's support page for the
+   JD-XA (Updates & Drivers). Pick the version for your macOS: Driver 1.0.5 is for
+   Sonoma 14 or later, and 1.0.4 is for Big Sur 11 to Ventura 13. After installing,
+   open **System Settings › Privacy & Security** and allow the Roland software if
+   macOS asks, then restart. Connect the synth with USB and turn it on.
+2. **Install Python 3.12** from https://www.python.org/downloads/macos/, or with
+   Homebrew: `brew install python@3.12`. Use 3.12 rather than 3.13 or newer: the
+   MIDI library (`python-rtmidi`) only ships ready-made Mac builds up to 3.12.
+3. **Get this repository** and install the tool. In Terminal:
+
+   ```bash
+   git clone https://github.com/chr1st3chi3/musics.git
+   cd musics
+   python3.12 -m venv .venv
+   source .venv/bin/activate
+   pip install -e .
+   ```
+
+   If `git` isn't found, macOS offers to install the Command Line Tools; accept
+   and run the command again.
+
+Each new Terminal window: `cd musics` and `source .venv/bin/activate`, then use `jdxa`.
+
 ### Check that it works
 
-Run these in order with the synth on:
+Run these in order with the synth on (the same commands work in PowerShell and
+in the macOS Terminal):
 
 ```powershell
 jdxa ports        # should list a port with JD-XA in its name
@@ -51,7 +77,12 @@ jdxa send patches/example-warm-pad.yaml -v
 ```
 
 Only one program can use a MIDI port at a time on Windows, so close the JD-XA
-editor, a DAW, or anything else that might hold the port.
+editor, a DAW, or anything else that might hold the port. macOS usually lets
+programs share a port, but close them too if `jdxa identity` gets no reply.
+
+Port names differ between systems. The tool picks the port with "JD-XA" in its
+name automatically; if `jdxa ports` shows a different name, pass part of it with
+`--port`.
 
 If `identity` prints a Device ID other than 17, add `--device-id <that number>`
 to the commands, or put `device_id: <number>` in your patch files.
