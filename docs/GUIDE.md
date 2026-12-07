@@ -1,5 +1,7 @@
 # The JD-XA, MIDI and `jdxa`: a guide to building and playing sounds
 
+*[Version française](GUIDE.fr.md)*
+
 This guide explains how the `jdxa` tool talks to the Roland JD-XA, and how to use
 it to design new sounds as patch files and play them back as note sequences. It
 is based on the code in [`jdxa/`](../jdxa) and the patches in
