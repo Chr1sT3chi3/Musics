@@ -1,0 +1,391 @@
+# Second Wind: a bright, driving program for running. Punchy kick, pumping bass, quick
+# arpeggios, wide pad and a big lead. Original sound design.
+#
+#   jdxa send patches/second-wind/second-wind.yaml -v   # load the sound
+#   jdxa play patches/second-wind/song.yaml             # load it and play the song
+#
+# It edits the temporary program only. Press WRITE on the JD-XA to keep it.
+#
+# Parts and MIDI channels:
+#   ch 1  digital 1  "Finish Line"  big lead
+#   ch 2  analog 1   "Engine"       pumping bass
+#   ch 3  digital 2  "Open Road"    wide pad
+#   ch 4  digital 3  "Quick Feet"   plucked arpeggio
+#   ch 5  analog 2   "Footstrike"   kick drum (play it around G1)
+#   ch 6  digital 4  "Breath Hat"   hi-hat
+#   ch 7  analog 3   "High Five"    clap
+# Analog 4 is muted.
+
+name: Second Wind
+
+program: { level: 100, tempo: 170 }
+reverb: { switch: ON, level: 68 }
+delay: { switch: ON, level: 30 }
+
+# --- Part settings ------------------------------------------------------------
+
+digital1: { receive_channel: 1, level: 94, pan: 0, octave_shift: 0, reverb_send: 72, mute: OFF }
+analog1: { receive_channel: 2, level: 98, pan: 0, octave_shift: 0, reverb_send: 0, mute: OFF }
+digital2: { receive_channel: 3, level: 78, pan: 0, octave_shift: 0, reverb_send: 80, mute: OFF }
+digital3: { receive_channel: 4, level: 80, pan: 12, octave_shift: 0, reverb_send: 55, mute: OFF }
+analog2: { receive_channel: 5, level: 120, pan: 0, octave_shift: 0, reverb_send: 0, mute: OFF }
+digital4: { receive_channel: 6, level: 64, pan: -12, octave_shift: 0, reverb_send: 15, mute: OFF }
+analog3: { receive_channel: 7, level: 88, pan: 0, octave_shift: 0, reverb_send: 45, mute: OFF }
+analog4: { mute: MUTE }
+
+# --- Digital 1: Finish Line (lead) --------------------------------------------
+
+digital1_tone:
+  name: Finish Line
+  tone_level: 106
+  mono_switch: OFF
+  legato_switch: OFF
+  portamento_switch: OFF
+  unison_switch: OFF
+  ring_switch: OFF
+  partial1_switch: ON
+  partial2_switch: ON
+  partial3_switch: OFF
+  analog_feel: 20
+  tone_mfx_switch: OFF
+
+digital1_partial1:
+  osc_wave: SUPER-SAW
+  super_saw_detune: 58
+  osc_pitch: 0
+  osc_detune: 0
+  filter_mode: LPF
+  filter_slope: -24
+  filter_cutoff: 84         # raise for a brighter lead
+  filter_cutoff_keyfollow: 30
+  filter_resonance: 10
+  filter_env_attack_time: 0
+  filter_env_decay_time: 60
+  filter_env_sustain_level: 60
+  filter_env_release_time: 50
+  filter_env_depth: 14
+  amp_level: 106
+  amp_level_velocity_sens: 20
+  amp_env_attack_time: 2
+  amp_env_decay_time: 80
+  amp_env_sustain_level: 100
+  amp_env_release_time: 52
+  amp_pan: 0
+  lfo_shape: SIN
+  lfo_rate: 68
+  lfo_fade_time: 70
+  lfo_key_trigger: ON
+  lfo_pitch_depth: 3
+  lfo_filter_depth: 0
+  lfo_amp_depth: 0
+
+digital1_partial2:            # an octave below, for body
+  osc_wave: SQR
+  osc_pitch: -12
+  osc_detune: 6
+  filter_mode: LPF
+  filter_slope: -24
+  filter_cutoff: 66
+  filter_cutoff_keyfollow: 0
+  filter_resonance: 0
+  filter_env_depth: 0
+  amp_level: 64
+  amp_level_velocity_sens: 20
+  amp_env_attack_time: 2
+  amp_env_decay_time: 80
+  amp_env_sustain_level: 100
+  amp_env_release_time: 50
+  amp_pan: 0
+  lfo_shape: SIN
+  lfo_rate: 60
+  lfo_fade_time: 0
+  lfo_pitch_depth: 0
+  lfo_filter_depth: 0
+  lfo_amp_depth: 0
+
+# --- Digital 2: Open Road (pad) -----------------------------------------------
+
+digital2_tone:
+  name: Open Road
+  tone_level: 106
+  mono_switch: OFF
+  legato_switch: OFF
+  portamento_switch: OFF
+  unison_switch: OFF
+  ring_switch: OFF
+  partial1_switch: ON
+  partial2_switch: ON
+  partial3_switch: OFF
+  analog_feel: 30
+  tone_mfx_switch: OFF
+
+digital2_partial1:
+  osc_wave: SUPER-SAW
+  super_saw_detune: 60
+  osc_pitch: 0
+  osc_detune: 0
+  filter_mode: LPF
+  filter_slope: -24
+  filter_cutoff: 62
+  filter_cutoff_keyfollow: 30
+  filter_resonance: 8
+  filter_env_depth: 0
+  amp_level: 94
+  amp_level_velocity_sens: 20
+  amp_env_attack_time: 48
+  amp_env_decay_time: 90
+  amp_env_sustain_level: 116
+  amp_env_release_time: 66
+  amp_pan: -28
+  lfo_shape: TRI
+  lfo_rate: 16
+  lfo_fade_time: 0
+  lfo_pitch_depth: 0
+  lfo_filter_depth: 8
+  lfo_amp_depth: 0
+
+digital2_partial2:
+  osc_wave: SAW
+  osc_pitch: 0
+  osc_detune: 9
+  filter_mode: LPF
+  filter_slope: -24
+  filter_cutoff: 58
+  filter_cutoff_keyfollow: 0
+  filter_resonance: 0
+  filter_env_depth: 0
+  amp_level: 76
+  amp_level_velocity_sens: 20
+  amp_env_attack_time: 52
+  amp_env_decay_time: 90
+  amp_env_sustain_level: 114
+  amp_env_release_time: 68
+  amp_pan: 28
+  lfo_shape: SIN
+  lfo_rate: 60
+  lfo_fade_time: 0
+  lfo_pitch_depth: 0
+  lfo_filter_depth: 0
+  lfo_amp_depth: 0
+
+# --- Digital 3: Quick Feet (arpeggio) -----------------------------------------
+
+digital3_tone:
+  name: Quick Feet
+  tone_level: 106
+  mono_switch: OFF
+  legato_switch: OFF
+  portamento_switch: OFF
+  unison_switch: OFF
+  ring_switch: OFF
+  partial1_switch: ON
+  partial2_switch: ON
+  partial3_switch: OFF
+  analog_feel: 8
+  tone_mfx_switch: OFF
+
+digital3_partial1:
+  osc_wave: SAW
+  osc_pitch: 0
+  osc_detune: 0
+  filter_mode: LPF
+  filter_slope: -24
+  filter_cutoff: 58
+  filter_cutoff_keyfollow: 30
+  filter_resonance: 28
+  filter_env_velocity_sens: 30
+  filter_env_attack_time: 0
+  filter_env_decay_time: 38
+  filter_env_sustain_level: 0
+  filter_env_release_time: 36
+  filter_env_depth: 32
+  amp_level: 104
+  amp_level_velocity_sens: 30
+  amp_env_attack_time: 0
+  amp_env_decay_time: 46
+  amp_env_sustain_level: 0
+  amp_env_release_time: 40
+  amp_pan: 0
+  lfo_shape: SIN
+  lfo_rate: 60
+  lfo_fade_time: 0
+  lfo_pitch_depth: 0
+  lfo_filter_depth: 0
+  lfo_amp_depth: 0
+
+digital3_partial2:
+  osc_wave: SQR
+  osc_pitch: 12
+  osc_detune: 5
+  filter_mode: LPF
+  filter_slope: -24
+  filter_cutoff: 74
+  filter_cutoff_keyfollow: 0
+  filter_resonance: 0
+  filter_env_depth: 0
+  amp_level: 48
+  amp_level_velocity_sens: 30
+  amp_env_attack_time: 0
+  amp_env_decay_time: 38
+  amp_env_sustain_level: 0
+  amp_env_release_time: 36
+  amp_pan: 0
+  lfo_shape: SIN
+  lfo_rate: 60
+  lfo_fade_time: 0
+  lfo_pitch_depth: 0
+  lfo_filter_depth: 0
+  lfo_amp_depth: 0
+
+# --- Digital 4: Breath Hat ----------------------------------------------------
+
+digital4_tone:
+  name: Breath Hat
+  tone_level: 106
+  mono_switch: OFF
+  legato_switch: OFF
+  portamento_switch: OFF
+  unison_switch: OFF
+  ring_switch: OFF
+  partial1_switch: ON
+  partial2_switch: OFF
+  partial3_switch: OFF
+  analog_feel: 0
+  tone_mfx_switch: OFF
+
+digital4_partial1:
+  osc_wave: NOISE
+  osc_pitch: 0
+  osc_detune: 0
+  filter_mode: HPF
+  filter_slope: -24
+  filter_cutoff: 108
+  filter_cutoff_keyfollow: 0
+  filter_resonance: 15
+  filter_env_depth: 0
+  amp_level: 96
+  amp_level_velocity_sens: 45
+  amp_env_attack_time: 0
+  amp_env_decay_time: 28
+  amp_env_sustain_level: 0
+  amp_env_release_time: 26
+  amp_pan: 0
+  lfo_shape: SIN
+  lfo_rate: 60
+  lfo_fade_time: 0
+  lfo_pitch_depth: 0
+  lfo_filter_depth: 0
+  lfo_amp_depth: 0
+
+# --- Analog 1: Engine (bass) --------------------------------------------------
+
+analog1_tone:
+  name: Engine
+  unison_switch: OFF
+  legato_switch: OFF
+  portamento_switch: OFF
+  osc_sync_switch: OFF
+  osc_ring_switch: OFF
+  osc_cross_modulation_depth: 0
+  lfo1_pitch_depth: 0
+  lfo1_filter_depth: 0
+  lfo1_amp_depth: 0
+  lfo2_pitch_depth: 0
+  lfo2_filter_depth: 0
+  lfo2_amp_depth: 0
+  osc1_waveform: SAW
+  osc1_pitch_coarse: 0
+  osc1_pitch_fine: 0
+  osc1_level: 118
+  osc2_waveform: SQR
+  osc2_pitch_coarse: 0
+  osc2_pitch_fine: 5
+  osc2_level: 88
+  aux_level: 0
+  filter_type: LPF3
+  filter_cutoff: 46
+  filter_cutoff_keyfollow: 20
+  filter_resonance: 24
+  filter_env_velocity_sens: 20
+  filter_env_attack_time: 0
+  filter_env_decay_time: 38
+  filter_env_sustain_level: 15
+  filter_env_release_time: 26
+  filter_env_depth: 26
+  filter_drive: 32
+  amp_level: 112
+  amp_env_attack_time: 0
+  amp_env_decay_time: 60
+  amp_env_sustain_level: 85
+  amp_env_release_time: 18
+
+# --- Analog 2: Footstrike (kick) ----------------------------------------------
+
+analog2_tone:
+  name: Footstrike
+  unison_switch: OFF
+  legato_switch: OFF
+  portamento_switch: OFF
+  osc_sync_switch: OFF
+  osc_ring_switch: OFF
+  osc_cross_modulation_depth: 0
+  lfo1_pitch_depth: 0
+  lfo1_filter_depth: 0
+  lfo1_amp_depth: 0
+  lfo2_pitch_depth: 0
+  lfo2_filter_depth: 0
+  lfo2_amp_depth: 0
+  osc1_waveform: SIN
+  osc1_pitch_coarse: 0
+  osc1_pitch_fine: 0
+  osc1_level: 127
+  osc1_pitch_env_attack_time: 0
+  osc1_pitch_env_decay: 20
+  osc1_pitch_env_depth: 44
+  osc2_level: 0
+  osc_pitch_env_select: OSC1
+  osc_phase_sync: ON
+  aux_level: 0
+  filter_type: LPF1
+  filter_cutoff: 100
+  filter_resonance: 0
+  filter_env_depth: 0
+  filter_drive: 32
+  amp_level: 122
+  amp_level_velocity_sens: 30
+  amp_env_attack_time: 0
+  amp_env_decay_time: 42    # short, so fast kicks stay separate
+  amp_env_sustain_level: 0
+  amp_env_release_time: 34
+
+# --- Analog 3: High Five (clap) -----------------------------------------------
+
+analog3_tone:
+  name: High Five
+  unison_switch: OFF
+  legato_switch: OFF
+  portamento_switch: OFF
+  osc_sync_switch: OFF
+  osc_ring_switch: OFF
+  osc_cross_modulation_depth: 0
+  lfo1_pitch_depth: 0
+  lfo1_filter_depth: 0
+  lfo1_amp_depth: 0
+  lfo2_pitch_depth: 0
+  lfo2_filter_depth: 0
+  lfo2_amp_depth: 0
+  osc1_level: 0
+  osc2_level: 0
+  aux_level: 120
+  aux_source: WHITE
+  filter_type: BPF
+  filter_cutoff: 80
+  filter_resonance: 28
+  filter_env_depth: 0
+  filter_drive: 20
+  amp_level: 112
+  amp_level_velocity_sens: 30
+  amp_env_attack_time: 0
+  amp_env_decay_time: 38
+  amp_env_sustain_level: 0
+  amp_env_release_time: 36

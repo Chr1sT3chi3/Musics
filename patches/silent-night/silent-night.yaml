@@ -1,0 +1,266 @@
+# Silent Night: a warm, snowy program for the carol in song.yaml.
+#
+#   jdxa send patches/silent-night/silent-night.yaml -v   # load the sound
+#   jdxa play patches/silent-night/song.yaml              # load it and play the song
+#
+# It edits the temporary program only. Press WRITE on the JD-XA to keep it.
+#
+# Parts and MIDI channels:
+#   ch 1  analog 1   "Candlelight"  soft, flute-like lead with late vibrato
+#   ch 2  analog 2   "Hearth Bass"  round, quiet bass
+#   ch 3  digital 1  "Snow Choir"   airy pad
+#   ch 4  digital 2  "Music Box"    bright, plucked bell
+#   ch 5  digital 3  "Sleigh Bell"  short metallic noise jingle
+# The other parts are muted.
+
+name: Silent Night
+
+program:
+  level: 100
+  tempo: 96
+
+reverb: { switch: ON, level: 100 }
+delay: { switch: ON, level: 25 }
+
+# --- Part settings ------------------------------------------------------------
+
+analog1: { receive_channel: 1, level: 100, pan: 0, octave_shift: 0, reverb_send: 95, mute: OFF }
+analog2: { receive_channel: 2, level: 98, pan: 0, octave_shift: 0, reverb_send: 20, mute: OFF }
+digital1: { receive_channel: 3, level: 84, pan: 0, octave_shift: 0, reverb_send: 115, mute: OFF }
+digital2: { receive_channel: 4, level: 96, pan: 12, octave_shift: 0, reverb_send: 110, mute: OFF }
+digital3: { receive_channel: 5, level: 62, pan: -22, octave_shift: 0, reverb_send: 80, mute: OFF }
+analog3: { mute: MUTE }
+analog4: { mute: MUTE }
+digital4: { mute: MUTE }
+
+# --- Analog 1: Candlelight (lead) ---------------------------------------------
+
+analog1_tone:
+  name: Candlelight
+  unison_switch: OFF
+  legato_switch: OFF
+  portamento_switch: OFF
+  osc1_waveform: TRI
+  osc1_level: 120
+  osc2_waveform: SAW
+  osc2_pitch_coarse: 0
+  osc2_pitch_fine: 5
+  osc2_level: 45              # just enough saw to add warmth
+  osc_sync_switch: OFF
+  osc_ring_switch: OFF
+  osc_cross_modulation_depth: 0
+  aux_level: 4                # breath
+  aux_source: PINK
+  filter_type: LPF2
+  filter_cutoff: 62
+  filter_cutoff_keyfollow: 40
+  filter_resonance: 8
+  filter_env_velocity_sens: 15
+  filter_env_attack_time: 35
+  filter_env_decay_time: 75
+  filter_env_sustain_level: 70
+  filter_env_release_time: 60
+  filter_env_depth: 12
+  filter_drive: 0
+  amp_level: 112
+  amp_level_velocity_sens: 20
+  amp_env_attack_time: 24
+  amp_env_decay_time: 80
+  amp_env_sustain_level: 110
+  amp_env_release_time: 58
+  lfo1_shape: SIN
+  lfo1_rate: 64
+  lfo1_fade_time: 75          # vibrato only on the long notes
+  lfo1_pitch_destination: OSC1+2
+  lfo1_pitch_depth: 3
+  lfo1_key_trigger: ON
+
+# --- Analog 2: Hearth Bass ----------------------------------------------------
+
+analog2_tone:
+  name: Hearth Bass
+  unison_switch: OFF
+  legato_switch: OFF
+  portamento_switch: OFF
+  osc1_waveform: TRI
+  osc1_level: 120
+  osc2_waveform: SAW
+  osc2_pitch_coarse: 0
+  osc2_pitch_fine: 0
+  osc2_level: 55
+  osc_sync_switch: OFF
+  osc_ring_switch: OFF
+  osc_cross_modulation_depth: 0
+  aux_level: 0
+  filter_type: LPF2
+  filter_cutoff: 40
+  filter_cutoff_keyfollow: 20
+  filter_resonance: 5
+  filter_env_attack_time: 5
+  filter_env_decay_time: 65
+  filter_env_sustain_level: 35
+  filter_env_release_time: 50
+  filter_env_depth: 12
+  filter_drive: 10
+  amp_level: 112
+  amp_env_attack_time: 10
+  amp_env_decay_time: 85
+  amp_env_sustain_level: 95
+  amp_env_release_time: 50
+  lfo1_pitch_depth: 0
+  lfo1_filter_depth: 0
+  lfo2_pitch_depth: 0
+  lfo2_filter_depth: 0
+
+# --- Digital 1: Snow Choir (pad) ----------------------------------------------
+
+digital1_tone:
+  name: Snow Choir
+  tone_level: 105
+  mono_switch: OFF
+  unison_switch: OFF
+  partial1_switch: ON
+  partial2_switch: ON
+  partial3_switch: OFF
+  analog_feel: 25
+  tone_mfx_switch: OFF
+
+digital1_partial1:            # soft, wide body
+  osc_wave: SUPER-SAW
+  super_saw_detune: 45
+  osc_pitch: 0
+  osc_detune: 0
+  filter_mode: LPF
+  filter_slope: -24
+  filter_cutoff: 54
+  filter_cutoff_keyfollow: 30
+  filter_resonance: 8
+  filter_env_depth: 0
+  amp_level: 92
+  amp_env_attack_time: 68
+  amp_env_decay_time: 90
+  amp_env_sustain_level: 115
+  amp_env_release_time: 82
+  amp_pan: -20
+  lfo_shape: SIN
+  lfo_rate: 18
+  lfo_pitch_depth: 0
+  lfo_filter_depth: 6
+  lfo_amp_depth: 0
+
+digital1_partial2:            # faint octave above, like frost on the window
+  osc_wave: TRI
+  osc_pitch: 12
+  osc_detune: 6
+  filter_mode: LPF
+  filter_slope: -12
+  filter_cutoff: 85
+  filter_resonance: 0
+  filter_env_depth: 0
+  amp_level: 50
+  amp_env_attack_time: 78
+  amp_env_decay_time: 90
+  amp_env_sustain_level: 110
+  amp_env_release_time: 88
+  amp_pan: 22
+  lfo_shape: SIN
+  lfo_rate: 55
+  lfo_pitch_depth: 2
+  lfo_filter_depth: 0
+  lfo_amp_depth: 0
+
+# --- Digital 2: Music Box -----------------------------------------------------
+
+digital2_tone:
+  name: Music Box
+  tone_level: 108
+  mono_switch: OFF
+  unison_switch: OFF
+  partial1_switch: ON
+  partial2_switch: ON
+  partial3_switch: OFF
+  analog_feel: 0
+  tone_mfx_switch: OFF
+
+digital2_partial1:            # the note itself
+  osc_wave: SINE
+  osc_pitch: 0
+  osc_detune: 0
+  filter_mode: BYPASS
+  amp_level: 112
+  amp_level_velocity_sens: 30
+  amp_env_attack_time: 0
+  amp_env_decay_time: 82
+  amp_env_sustain_level: 0
+  amp_env_release_time: 78
+  amp_pan: -6
+  lfo_pitch_depth: 0
+  lfo_filter_depth: 0
+  lfo_amp_depth: 0
+
+digital2_partial2:            # the "tink" of the comb, two octaves up
+  osc_wave: SINE
+  osc_pitch: 24
+  osc_detune: 5
+  filter_mode: BYPASS
+  amp_level: 58
+  amp_level_velocity_sens: 40
+  amp_env_attack_time: 0
+  amp_env_decay_time: 48
+  amp_env_sustain_level: 0
+  amp_env_release_time: 50
+  amp_pan: 10
+  lfo_pitch_depth: 0
+  lfo_filter_depth: 0
+  lfo_amp_depth: 0
+
+# --- Digital 3: Sleigh Bell ---------------------------------------------------
+
+digital3_tone:
+  name: Sleigh Bell
+  tone_level: 95
+  mono_switch: OFF
+  unison_switch: OFF
+  partial1_switch: ON
+  partial2_switch: ON
+  partial3_switch: OFF
+  analog_feel: 0
+  tone_mfx_switch: OFF
+
+digital3_partial1:            # the shake
+  osc_wave: NOISE
+  filter_mode: HPF
+  filter_slope: -24
+  filter_cutoff: 112
+  filter_resonance: 35
+  filter_env_depth: 0
+  amp_level: 85
+  amp_level_velocity_sens: 40
+  amp_env_attack_time: 0
+  amp_env_decay_time: 38
+  amp_env_sustain_level: 0
+  amp_env_release_time: 36
+  amp_pan: 0
+  lfo_pitch_depth: 0
+  lfo_filter_depth: 0
+  lfo_amp_depth: 0
+
+digital3_partial2:            # a trace of metallic pitch
+  osc_wave: SQR
+  osc_pitch: 18
+  osc_detune: 30
+  filter_mode: HPF
+  filter_slope: -24
+  filter_cutoff: 115
+  filter_resonance: 10
+  filter_env_depth: 0
+  amp_level: 30
+  amp_level_velocity_sens: 40
+  amp_env_attack_time: 0
+  amp_env_decay_time: 34
+  amp_env_sustain_level: 0
+  amp_env_release_time: 34
+  amp_pan: 8
+  lfo_pitch_depth: 0
+  lfo_filter_depth: 0
+  lfo_amp_depth: 0

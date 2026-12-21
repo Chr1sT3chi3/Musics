@@ -1,0 +1,263 @@
+# Quai de nuit : le programme d'exemple du guide docs/GUIDE-SONS-ET-MORCEAUX.fr.md.
+#
+#   jdxa send patches/quai-de-nuit/quai-de-nuit.yaml -v   # charge les sons
+#   jdxa play patches/quai-de-nuit/song.yaml              # charge les sons et joue le morceau
+#
+# Faites d'abord un Init du programme sur le JD-XA ([Shift] + [Program Select]) :
+# les parametres absents de ce fichier gardent la valeur du programme charge.
+# Seul le programme temporaire est modifie. Appuyez sur [Write] pour le garder.
+#
+# Canaux d'usine du JD-XA : analogiques 1-4, numeriques 5-8.
+#   ch 1  analog 1   "Basse Quai"   une note a la fois
+#   ch 2  analog 2   "Kick Quai"    grosse caisse (a jouer vers C2)
+#   ch 3  analog 3   "Lead Quai"    melodie, une note a la fois
+#   ch 5  digital 1  "Nappe Quai"   accords
+#   ch 6  digital 2  "Pluck Quai"   arpege
+#   ch 7  digital 3  "Hat Quai"     charleston
+#   ch 8  digital 4  "Snare Quai"   caisse claire
+# La partie analogique 4 est coupee.
+
+name: Quai de nuit
+
+program: { level: 100, tempo: 100, poly_stack: OFF }
+reverb: { switch: ON, level: 90 }
+delay: { switch: ON, level: 35 }
+
+# --- Le mixage : canal, niveau, panoramique, reverberation ---------------------
+
+analog1:  { receive_channel: 1, level: 104, pan: 0,   octave_shift: 0, reverb_send: 5,   mute: OFF }
+analog2:  { receive_channel: 2, level: 116, pan: 0,   octave_shift: 0, reverb_send: 0,   mute: OFF }
+analog3:  { receive_channel: 3, level: 88,  pan: 0,   octave_shift: 0, reverb_send: 75,  mute: OFF }
+analog4:  { mute: MUTE }
+digital1: { receive_channel: 5, level: 80,  pan: 0,   octave_shift: 0, reverb_send: 100, mute: OFF }
+digital2: { receive_channel: 6, level: 74,  pan: 20,  octave_shift: 0, reverb_send: 65,  mute: OFF }
+digital3: { receive_channel: 7, level: 60,  pan: -18, octave_shift: 0, reverb_send: 15,  mute: OFF }
+digital4: { receive_channel: 8, level: 80,  pan: 0,   octave_shift: 0, reverb_send: 45,  mute: OFF }
+
+# --- Analog 1 : basse ----------------------------------------------------------
+
+analog1_tone:
+  name: Basse Quai
+  osc1_waveform: SAW
+  osc1_pitch_coarse: 0
+  osc1_level: 115
+  osc2_waveform: SQR
+  osc2_pitch_coarse: -12       # un carre une octave plus bas
+  osc2_level: 85
+  aux_level: 0
+  filter_type: LPF1
+  filter_cutoff: 38
+  filter_resonance: 22
+  filter_env_attack_time: 0
+  filter_env_decay_time: 48
+  filter_env_sustain_level: 15
+  filter_env_release_time: 30
+  filter_env_depth: 28
+  filter_env_velocity_sens: 20
+  filter_drive: 30
+  amp_level: 112
+  amp_env_attack_time: 0
+  amp_env_decay_time: 70
+  amp_env_sustain_level: 90
+  amp_env_release_time: 22
+
+# --- Analog 2 : grosse caisse --------------------------------------------------
+
+analog2_tone:
+  name: Kick Quai
+  osc1_waveform: SIN
+  osc1_pitch_coarse: 0
+  osc1_level: 127
+  osc_pitch_env_select: OSC1
+  osc1_pitch_env_attack_time: 0
+  osc1_pitch_env_decay: 22     # la chute de hauteur fait le "boum"
+  osc1_pitch_env_depth: 40
+  osc2_level: 0
+  osc_phase_sync: ON           # la meme attaque a chaque coup
+  aux_level: 0
+  filter_type: LPF1
+  filter_cutoff: 90
+  filter_resonance: 0
+  filter_env_depth: 0
+  filter_drive: 25
+  amp_level: 124
+  amp_env_attack_time: 0
+  amp_env_decay_time: 52
+  amp_env_sustain_level: 0
+  amp_env_release_time: 45
+
+# --- Analog 3 : melodie --------------------------------------------------------
+
+analog3_tone:
+  name: Lead Quai
+  legato_switch: ON
+  portamento_switch: ON
+  portamento_time: 18
+  osc1_waveform: SAW
+  osc1_pitch_coarse: 0
+  osc1_pitch_fine: -6
+  osc1_level: 110
+  osc2_waveform: SAW
+  osc2_pitch_coarse: 0
+  osc2_pitch_fine: 6
+  osc2_level: 105
+  aux_level: 0
+  filter_type: LPF2
+  filter_cutoff: 62
+  filter_resonance: 25
+  filter_env_attack_time: 20
+  filter_env_decay_time: 70
+  filter_env_sustain_level: 50
+  filter_env_release_time: 50
+  filter_env_depth: 25
+  filter_env_velocity_sens: 25
+  amp_level: 108
+  amp_env_attack_time: 8
+  amp_env_decay_time: 80
+  amp_env_sustain_level: 105
+  amp_env_release_time: 50
+  lfo1_shape: SIN
+  lfo1_rate: 78
+  lfo1_fade_time: 70           # le vibrato n'arrive que sur les notes tenues
+  lfo1_pitch_destination: OSC1+2
+  lfo1_pitch_depth: 5
+
+# --- Digital 1 : nappe ---------------------------------------------------------
+
+digital1_tone:
+  name: Nappe Quai
+  tone_level: 106
+  mono_switch: OFF
+  partial1_switch: ON
+  partial2_switch: ON
+  partial3_switch: OFF
+  analog_feel: 35
+
+digital1_partial1:
+  osc_wave: SUPER-SAW
+  super_saw_detune: 60
+  osc_pitch: 0
+  filter_mode: LPF
+  filter_slope: -24
+  filter_cutoff: 60
+  filter_resonance: 8
+  filter_env_depth: 0
+  amp_level: 95
+  amp_env_attack_time: 60
+  amp_env_decay_time: 90
+  amp_env_sustain_level: 118
+  amp_env_release_time: 82
+  amp_pan: -24
+  lfo_shape: TRI
+  lfo_rate: 14
+  lfo_pitch_depth: 0
+  lfo_filter_depth: 8
+
+digital1_partial2:
+  osc_wave: TRI
+  osc_pitch: -12
+  osc_detune: 6
+  filter_mode: LPF
+  filter_slope: -12
+  filter_cutoff: 70
+  filter_resonance: 0
+  filter_env_depth: 0
+  amp_level: 80
+  amp_env_attack_time: 65
+  amp_env_decay_time: 90
+  amp_env_sustain_level: 118
+  amp_env_release_time: 85
+  amp_pan: 24
+  lfo_pitch_depth: 0
+  lfo_filter_depth: 0
+
+# --- Digital 2 : pluck ---------------------------------------------------------
+
+digital2_tone:
+  name: Pluck Quai
+  tone_level: 106
+  mono_switch: OFF
+  partial1_switch: ON
+  partial2_switch: OFF
+  partial3_switch: OFF
+
+digital2_partial1:
+  osc_wave: SAW
+  osc_pitch: 0
+  filter_mode: LPF
+  filter_slope: -24
+  filter_cutoff: 45
+  filter_resonance: 25
+  filter_env_attack_time: 0
+  filter_env_decay_time: 42
+  filter_env_sustain_level: 0
+  filter_env_release_time: 40
+  filter_env_depth: 38
+  filter_env_velocity_sens: 25
+  amp_level: 105
+  amp_env_attack_time: 0
+  amp_env_decay_time: 55
+  amp_env_sustain_level: 0
+  amp_env_release_time: 50
+  amp_pan: 0
+  lfo_pitch_depth: 0
+  lfo_filter_depth: 0
+
+# --- Digital 3 : charleston ----------------------------------------------------
+
+digital3_tone:
+  name: Hat Quai
+  tone_level: 106
+  partial1_switch: ON
+  partial2_switch: OFF
+  partial3_switch: OFF
+
+digital3_partial1:
+  osc_wave: NOISE
+  filter_mode: HPF
+  filter_slope: -24
+  filter_cutoff: 105
+  filter_resonance: 10
+  filter_env_depth: 0
+  amp_level: 100
+  amp_level_velocity_sens: 30
+  amp_env_attack_time: 0
+  amp_env_decay_time: 28
+  amp_env_sustain_level: 0
+  amp_env_release_time: 25
+  amp_pan: 0
+
+# --- Digital 4 : caisse claire -------------------------------------------------
+
+digital4_tone:
+  name: Snare Quai
+  tone_level: 106
+  partial1_switch: ON
+  partial2_switch: ON
+  partial3_switch: OFF
+
+digital4_partial1:             # le timbre : du bruit
+  osc_wave: NOISE
+  filter_mode: BPF
+  filter_slope: -12
+  filter_cutoff: 88
+  filter_resonance: 15
+  filter_env_depth: 0
+  amp_level: 105
+  amp_env_attack_time: 0
+  amp_env_decay_time: 46
+  amp_env_sustain_level: 0
+  amp_env_release_time: 42
+
+digital4_partial2:             # le corps : une note breve qui tombe
+  osc_wave: TRI
+  osc_pitch: 0
+  osc_pitch_env_attack_time: 0
+  osc_pitch_env_decay: 18
+  osc_pitch_env_depth: 25
+  filter_mode: BYPASS
+  amp_level: 85
+  amp_env_attack_time: 0
+  amp_env_decay_time: 34
+  amp_env_sustain_level: 0
+  amp_env_release_time: 30

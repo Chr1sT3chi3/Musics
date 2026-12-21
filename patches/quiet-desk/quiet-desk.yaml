@@ -1,0 +1,369 @@
+# Quiet Desk: a soft, warm program for relaxing or working. Nothing in it is bright,
+# loud or sudden: muted keys, a slow pad, round bass, a light pulse and quiet rain.
+# Original sound design.
+#
+#   jdxa send patches/quiet-desk/quiet-desk.yaml -v   # load the sound
+#   jdxa play patches/quiet-desk/song.yaml            # load it and play the song
+#
+# It edits the temporary program only. Press WRITE on the JD-XA to keep it.
+#
+# Parts and MIDI channels:
+#   ch 1  digital 1  "Felt Keys"    muted electric-piano-like keys
+#   ch 2  analog 1   "Warm Floor"   round bass
+#   ch 3  digital 2  "Slow Air"     gentle pad
+#   ch 4  digital 3  "Pencil Tap"   light, steady pulse
+#   ch 5  analog 2   "Soft Step"    very soft kick (play it around G1)
+#   ch 6  digital 4  "Window Rain"  rain noise; hold any key
+# The other parts are muted.
+
+name: Quiet Desk
+
+program: { level: 92, tempo: 72 }
+reverb: { switch: ON, level: 90 }
+delay: { switch: ON, level: 28 }
+
+# --- Part settings ------------------------------------------------------------
+
+digital1: { receive_channel: 1, level: 98, pan: 0, octave_shift: 0, reverb_send: 88, mute: OFF }
+analog1: { receive_channel: 2, level: 92, pan: 0, octave_shift: 0, reverb_send: 10, mute: OFF }
+digital2: { receive_channel: 3, level: 82, pan: 0, octave_shift: 0, reverb_send: 100, mute: OFF }
+digital3: { receive_channel: 4, level: 62, pan: 18, octave_shift: 0, reverb_send: 75, mute: OFF }
+analog2: { receive_channel: 5, level: 80, pan: 0, octave_shift: 0, reverb_send: 12, mute: OFF }
+digital4: { receive_channel: 6, level: 46, pan: 0, octave_shift: 0, reverb_send: 30, mute: OFF }
+analog3: { mute: MUTE }
+analog4: { mute: MUTE }
+
+# --- Digital 1: Felt Keys -----------------------------------------------------
+
+digital1_tone:
+  name: Felt Keys
+  tone_level: 106
+  mono_switch: OFF
+  legato_switch: OFF
+  portamento_switch: OFF
+  unison_switch: OFF
+  ring_switch: OFF
+  partial1_switch: ON
+  partial2_switch: ON
+  partial3_switch: ON
+  analog_feel: 18
+  tone_mfx_switch: OFF
+
+digital1_partial1:            # round body
+  osc_wave: SINE
+  osc_pitch: 0
+  osc_detune: 0
+  filter_mode: BYPASS
+  filter_slope: -24
+  filter_cutoff_keyfollow: 0
+  filter_resonance: 0
+  filter_env_depth: 0
+  amp_level: 110
+  amp_level_velocity_sens: 20
+  amp_env_attack_time: 3
+  amp_env_decay_time: 84
+  amp_env_sustain_level: 0
+  amp_env_release_time: 66
+  amp_pan: 0
+  lfo_shape: SIN
+  lfo_rate: 48
+  lfo_fade_time: 0
+  lfo_pitch_depth: 0
+  lfo_filter_depth: 0
+  lfo_amp_depth: 5
+
+digital1_partial2:            # soft wood
+  osc_wave: TRI
+  osc_pitch: 0
+  osc_detune: 5
+  filter_mode: LPF
+  filter_slope: -24
+  filter_cutoff: 58         # raise for a clearer tone
+  filter_cutoff_keyfollow: 40
+  filter_resonance: 0
+  filter_env_depth: 0
+  amp_level: 72
+  amp_level_velocity_sens: 20
+  amp_env_attack_time: 2
+  amp_env_decay_time: 66
+  amp_env_sustain_level: 0
+  amp_env_release_time: 58
+  amp_pan: 0
+  lfo_shape: SIN
+  lfo_rate: 60
+  lfo_fade_time: 0
+  lfo_pitch_depth: 0
+  lfo_filter_depth: 0
+  lfo_amp_depth: 0
+
+digital1_partial3:            # faint tine
+  osc_wave: SINE
+  osc_pitch: 24
+  osc_detune: -4
+  filter_mode: BYPASS
+  filter_slope: -24
+  filter_cutoff_keyfollow: 0
+  filter_resonance: 0
+  filter_env_depth: 0
+  amp_level: 20
+  amp_level_velocity_sens: 30
+  amp_env_attack_time: 2
+  amp_env_decay_time: 48
+  amp_env_sustain_level: 0
+  amp_env_release_time: 50
+  amp_pan: 0
+  lfo_shape: SIN
+  lfo_rate: 60
+  lfo_fade_time: 0
+  lfo_pitch_depth: 0
+  lfo_filter_depth: 0
+  lfo_amp_depth: 0
+
+# --- Digital 2: Slow Air (pad) ------------------------------------------------
+
+digital2_tone:
+  name: Slow Air
+  tone_level: 106
+  mono_switch: OFF
+  legato_switch: OFF
+  portamento_switch: OFF
+  unison_switch: OFF
+  ring_switch: OFF
+  partial1_switch: ON
+  partial2_switch: ON
+  partial3_switch: OFF
+  analog_feel: 40
+  tone_mfx_switch: OFF
+
+digital2_partial1:
+  osc_wave: SUPER-SAW
+  super_saw_detune: 42
+  osc_pitch: 0
+  osc_detune: 0
+  filter_mode: LPF
+  filter_slope: -24
+  filter_cutoff: 44
+  filter_cutoff_keyfollow: 25
+  filter_resonance: 4
+  filter_env_depth: 0
+  amp_level: 94
+  amp_level_velocity_sens: 20
+  amp_env_attack_time: 98
+  amp_env_decay_time: 90
+  amp_env_sustain_level: 118
+  amp_env_release_time: 108
+  amp_pan: -24
+  lfo_shape: TRI
+  lfo_rate: 8
+  lfo_fade_time: 0
+  lfo_pitch_depth: 0
+  lfo_filter_depth: 5
+  lfo_amp_depth: 0
+
+digital2_partial2:
+  osc_wave: TRI
+  osc_pitch: 0
+  osc_detune: 8
+  filter_mode: LPF
+  filter_slope: -12
+  filter_cutoff: 64
+  filter_cutoff_keyfollow: 0
+  filter_resonance: 0
+  filter_env_depth: 0
+  amp_level: 88
+  amp_level_velocity_sens: 20
+  amp_env_attack_time: 102
+  amp_env_decay_time: 90
+  amp_env_sustain_level: 116
+  amp_env_release_time: 110
+  amp_pan: 24
+  lfo_shape: SIN
+  lfo_rate: 16
+  lfo_fade_time: 0
+  lfo_pitch_depth: 1
+  lfo_filter_depth: 0
+  lfo_amp_depth: 0
+
+# --- Digital 3: Pencil Tap (pulse) --------------------------------------------
+
+digital3_tone:
+  name: Pencil Tap
+  tone_level: 106
+  mono_switch: OFF
+  legato_switch: OFF
+  portamento_switch: OFF
+  unison_switch: OFF
+  ring_switch: OFF
+  partial1_switch: ON
+  partial2_switch: OFF
+  partial3_switch: OFF
+  analog_feel: 10
+  tone_mfx_switch: OFF
+
+digital3_partial1:            # short, muted and steady
+  osc_wave: TRI
+  osc_pitch: 0
+  osc_detune: 0
+  filter_mode: LPF
+  filter_slope: -24
+  filter_cutoff: 50
+  filter_cutoff_keyfollow: 30
+  filter_resonance: 10
+  filter_env_attack_time: 0
+  filter_env_decay_time: 40
+  filter_env_sustain_level: 0
+  filter_env_release_time: 40
+  filter_env_depth: 14
+  amp_level: 104
+  amp_level_velocity_sens: 20
+  amp_env_attack_time: 3
+  amp_env_decay_time: 46
+  amp_env_sustain_level: 0
+  amp_env_release_time: 48
+  amp_pan: 0
+  lfo_shape: SIN
+  lfo_rate: 60
+  lfo_fade_time: 0
+  lfo_pitch_depth: 0
+  lfo_filter_depth: 0
+  lfo_amp_depth: 0
+
+# --- Digital 4: Window Rain ---------------------------------------------------
+
+digital4_tone:
+  name: Window Rain
+  tone_level: 106
+  mono_switch: OFF
+  legato_switch: OFF
+  portamento_switch: OFF
+  unison_switch: OFF
+  ring_switch: OFF
+  partial1_switch: ON
+  partial2_switch: ON
+  partial3_switch: OFF
+  analog_feel: 0
+  tone_mfx_switch: OFF
+
+digital4_partial1:            # steady rain
+  osc_wave: NOISE
+  osc_pitch: 0
+  osc_detune: 0
+  filter_mode: LPF
+  filter_slope: -12
+  filter_cutoff: 70
+  filter_cutoff_keyfollow: 0
+  filter_resonance: 0
+  filter_env_depth: 0
+  amp_level: 74
+  amp_level_velocity_sens: 0
+  amp_env_attack_time: 104
+  amp_env_decay_time: 90
+  amp_env_sustain_level: 127
+  amp_env_release_time: 104
+  amp_pan: -30
+  lfo_shape: TRI
+  lfo_rate: 6
+  lfo_fade_time: 0
+  lfo_pitch_depth: 0
+  lfo_filter_depth: 5
+  lfo_amp_depth: 0
+
+digital4_partial2:            # lighter drops on the glass
+  osc_wave: NOISE
+  osc_pitch: 0
+  osc_detune: 0
+  filter_mode: BPF
+  filter_slope: -12
+  filter_cutoff: 88
+  filter_cutoff_keyfollow: 0
+  filter_resonance: 10
+  filter_env_depth: 0
+  amp_level: 40
+  amp_level_velocity_sens: 0
+  amp_env_attack_time: 104
+  amp_env_decay_time: 90
+  amp_env_sustain_level: 127
+  amp_env_release_time: 104
+  amp_pan: 30
+  lfo_shape: RND
+  lfo_rate: 62
+  lfo_fade_time: 0
+  lfo_pitch_depth: 0
+  lfo_filter_depth: 0
+  lfo_amp_depth: 10
+
+# --- Analog 1: Warm Floor (bass) ----------------------------------------------
+
+analog1_tone:
+  name: Warm Floor
+  unison_switch: OFF
+  legato_switch: OFF
+  portamento_switch: OFF
+  osc_sync_switch: OFF
+  osc_ring_switch: OFF
+  osc_cross_modulation_depth: 0
+  lfo1_pitch_depth: 0
+  lfo1_filter_depth: 0
+  lfo1_amp_depth: 0
+  lfo2_pitch_depth: 0
+  lfo2_filter_depth: 0
+  lfo2_amp_depth: 0
+  osc1_waveform: SIN
+  osc1_pitch_coarse: 0
+  osc1_pitch_fine: 0
+  osc1_level: 120
+  osc2_waveform: TRI
+  osc2_pitch_coarse: 0
+  osc2_pitch_fine: 3
+  osc2_level: 70
+  aux_level: 0
+  filter_type: LPF2
+  filter_cutoff: 42
+  filter_cutoff_keyfollow: 20
+  filter_resonance: 0
+  filter_env_depth: 0
+  filter_drive: 5
+  amp_level: 108
+  amp_env_attack_time: 26
+  amp_env_decay_time: 90
+  amp_env_sustain_level: 100
+  amp_env_release_time: 62
+
+# --- Analog 2: Soft Step (kick) -----------------------------------------------
+
+analog2_tone:
+  name: Soft Step
+  unison_switch: OFF
+  legato_switch: OFF
+  portamento_switch: OFF
+  osc_sync_switch: OFF
+  osc_ring_switch: OFF
+  osc_cross_modulation_depth: 0
+  lfo1_pitch_depth: 0
+  lfo1_filter_depth: 0
+  lfo1_amp_depth: 0
+  lfo2_pitch_depth: 0
+  lfo2_filter_depth: 0
+  lfo2_amp_depth: 0
+  osc1_waveform: SIN
+  osc1_pitch_coarse: 0
+  osc1_pitch_fine: 0
+  osc1_level: 120
+  osc1_pitch_env_attack_time: 0
+  osc1_pitch_env_decay: 26
+  osc1_pitch_env_depth: 14
+  osc2_level: 0
+  osc_pitch_env_select: OSC1
+  osc_phase_sync: ON
+  aux_level: 0
+  filter_type: LPF2
+  filter_cutoff: 48
+  filter_resonance: 0
+  filter_env_depth: 0
+  filter_drive: 0
+  amp_level: 108
+  amp_level_velocity_sens: 20
+  amp_env_attack_time: 4
+  amp_env_decay_time: 46
+  amp_env_sustain_level: 0
+  amp_env_release_time: 42

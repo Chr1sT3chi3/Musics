@@ -1,0 +1,343 @@
+# Sleepless: a dark 90s club program in the spirit of Faithless's "Insomnia" (1995):
+# plucked, pizzicato-like synth, gloomy pad, driving bass and drums.
+# Original sound design; not a copy of any existing patch or recording.
+#
+#   jdxa send patches/sleepless/sleepless.yaml -v   # load the sound
+#   jdxa play patches/sleepless/song.yaml           # load it and play the song
+#
+# It edits the temporary program only. Press WRITE on the JD-XA to keep it.
+#
+# Parts and MIDI channels:
+#   ch 1  digital 1  "Wide Awake"  pizzicato pluck
+#   ch 2  analog 1   "Restless"    short, driving bass
+#   ch 3  digital 2  "3 AM"        cold pad
+#   ch 4  analog 2   "Heartbeat"   kick drum (play it around G1)
+#   ch 5  digital 3  "Clock Tick"  ticking hi-hat
+#   ch 6  digital 4  "Snap"        clap
+# The other parts are muted.
+
+name: Sleepless
+
+program: { level: 100, tempo: 126 }
+reverb: { switch: ON, level: 85 }
+delay: { switch: ON, level: 45 }
+
+# --- Part settings ------------------------------------------------------------
+
+digital1: { receive_channel: 1, level: 104, pan: 0, octave_shift: 0, reverb_send: 80, mute: OFF }
+analog1: { receive_channel: 2, level: 100, pan: 0, octave_shift: 0, reverb_send: 5, mute: OFF }
+digital2: { receive_channel: 3, level: 82, pan: 0, octave_shift: 0, reverb_send: 110, mute: OFF }
+analog2: { receive_channel: 4, level: 118, pan: 0, octave_shift: 0, reverb_send: 0, mute: OFF }
+digital3: { receive_channel: 5, level: 66, pan: 16, octave_shift: 0, reverb_send: 30, mute: OFF }
+digital4: { receive_channel: 6, level: 78, pan: -6, octave_shift: 0, reverb_send: 65, mute: OFF }
+analog3: { mute: MUTE }
+analog4: { mute: MUTE }
+
+# --- Digital 1: Wide Awake (pluck) --------------------------------------------
+
+digital1_tone:
+  name: Wide Awake
+  tone_level: 110
+  mono_switch: OFF
+  portamento_switch: OFF
+  unison_switch: OFF
+  ring_switch: OFF
+  partial1_switch: ON
+  partial2_switch: ON
+  partial3_switch: ON
+  analog_feel: 12
+  tone_mfx_switch: OFF
+
+digital1_partial1:            # the string
+  osc_wave: SAW
+  osc_pitch: 0
+  osc_detune: -5
+  filter_mode: LPF
+  filter_slope: -24
+  filter_cutoff: 54           # raise for a brighter, more cutting pluck
+  filter_cutoff_keyfollow: 40
+  filter_resonance: 22
+  filter_env_velocity_sens: 35
+  filter_env_attack_time: 0
+  filter_env_decay_time: 44
+  filter_env_sustain_level: 0
+  filter_env_release_time: 42
+  filter_env_depth: 36
+  amp_level: 108
+  amp_level_velocity_sens: 30
+  amp_env_attack_time: 0
+  amp_env_decay_time: 56      # raise for longer plucks
+  amp_env_sustain_level: 0
+  amp_env_release_time: 50
+  amp_pan: -14
+  lfo_pitch_depth: 0
+  lfo_filter_depth: 0
+  lfo_amp_depth: 0
+
+digital1_partial2:            # hollow body, an octave up
+  osc_wave: SQR
+  osc_pitch: 12
+  osc_detune: 6
+  filter_mode: LPF
+  filter_slope: -24
+  filter_cutoff: 60
+  filter_cutoff_keyfollow: 30
+  filter_resonance: 15
+  filter_env_velocity_sens: 30
+  filter_env_attack_time: 0
+  filter_env_decay_time: 38
+  filter_env_sustain_level: 0
+  filter_env_release_time: 38
+  filter_env_depth: 28
+  amp_level: 72
+  amp_level_velocity_sens: 30
+  amp_env_attack_time: 0
+  amp_env_decay_time: 48
+  amp_env_sustain_level: 0
+  amp_env_release_time: 44
+  amp_pan: 14
+  lfo_pitch_depth: 0
+  lfo_filter_depth: 0
+  lfo_amp_depth: 0
+
+digital1_partial3:            # the finger on the string
+  osc_wave: NOISE
+  filter_mode: BPF
+  filter_slope: -12
+  filter_cutoff: 88
+  filter_resonance: 20
+  filter_env_depth: 0
+  amp_level: 36
+  amp_level_velocity_sens: 40
+  amp_env_attack_time: 0
+  amp_env_decay_time: 14
+  amp_env_sustain_level: 0
+  amp_env_release_time: 14
+  amp_pan: 0
+  lfo_pitch_depth: 0
+  lfo_filter_depth: 0
+  lfo_amp_depth: 0
+
+# --- Analog 1: Restless (bass) ------------------------------------------------
+
+analog1_tone:
+  name: Restless
+  unison_switch: OFF
+  legato_switch: OFF
+  portamento_switch: OFF
+  osc1_waveform: SAW
+  osc1_pitch_coarse: 0
+  osc1_pitch_fine: 0
+  osc1_level: 118
+  osc2_waveform: SQR
+  osc2_pitch_coarse: 0
+  osc2_pitch_fine: 4
+  osc2_level: 90
+  osc_sync_switch: OFF
+  osc_ring_switch: OFF
+  osc_cross_modulation_depth: 0
+  aux_level: 0
+  filter_type: LPF3
+  filter_cutoff: 42
+  filter_cutoff_keyfollow: 20
+  filter_resonance: 28
+  filter_env_velocity_sens: 20
+  filter_env_attack_time: 0
+  filter_env_decay_time: 42
+  filter_env_sustain_level: 20
+  filter_env_release_time: 30
+  filter_env_depth: 24
+  filter_drive: 35
+  amp_level: 112
+  amp_env_attack_time: 1
+  amp_env_decay_time: 65
+  amp_env_sustain_level: 90
+  amp_env_release_time: 22
+  lfo1_pitch_depth: 0
+  lfo1_filter_depth: 0
+  lfo1_amp_depth: 0
+  lfo2_pitch_depth: 0
+  lfo2_filter_depth: 0
+  lfo2_amp_depth: 0
+
+# --- Digital 2: 3 AM (pad) ----------------------------------------------------
+
+digital2_tone:
+  name: 3 AM
+  tone_level: 102
+  mono_switch: OFF
+  portamento_switch: OFF
+  unison_switch: OFF
+  ring_switch: OFF
+  partial1_switch: ON
+  partial2_switch: ON
+  partial3_switch: OFF
+  analog_feel: 45
+  tone_mfx_switch: OFF
+
+digital2_partial1:
+  osc_wave: SUPER-SAW
+  super_saw_detune: 58
+  osc_pitch: 0
+  osc_detune: 0
+  filter_mode: LPF
+  filter_slope: -24
+  filter_cutoff: 52
+  filter_cutoff_keyfollow: 30
+  filter_resonance: 18
+  filter_env_depth: 0
+  amp_level: 96
+  amp_env_attack_time: 62
+  amp_env_decay_time: 90
+  amp_env_sustain_level: 116
+  amp_env_release_time: 78
+  amp_pan: -24
+  lfo_shape: TRI
+  lfo_rate: 12
+  lfo_pitch_depth: 0
+  lfo_filter_depth: 9
+  lfo_amp_depth: 0
+
+digital2_partial2:            # cold, glassy edge
+  osc_wave: PW-SQR
+  osc_pulse_width: 50
+  osc_pulse_width_mod_depth: 30
+  osc_pitch: 12
+  osc_detune: 9
+  filter_mode: LPF
+  filter_slope: -12
+  filter_cutoff: 62
+  filter_resonance: 8
+  filter_env_depth: 0
+  amp_level: 46
+  amp_env_attack_time: 72
+  amp_env_decay_time: 90
+  amp_env_sustain_level: 112
+  amp_env_release_time: 82
+  amp_pan: 26
+  lfo_shape: SIN
+  lfo_rate: 30
+  lfo_pitch_depth: 1
+  lfo_filter_depth: 0
+  lfo_amp_depth: 0
+
+# --- Analog 2: Heartbeat (kick) -----------------------------------------------
+
+analog2_tone:
+  name: Heartbeat
+  unison_switch: OFF
+  legato_switch: OFF
+  portamento_switch: OFF
+  osc1_waveform: SIN
+  osc1_pitch_coarse: 0
+  osc1_pitch_fine: 0
+  osc1_level: 127
+  osc1_pitch_env_attack_time: 0
+  osc1_pitch_env_decay: 24    # the fast pitch drop makes the thump
+  osc1_pitch_env_depth: 42
+  osc2_level: 0
+  osc_pitch_env_select: OSC1
+  osc_sync_switch: OFF
+  osc_ring_switch: OFF
+  osc_cross_modulation_depth: 0
+  osc_phase_sync: ON          # every hit starts the same way
+  aux_level: 0
+  filter_type: LPF1
+  filter_cutoff: 95
+  filter_resonance: 0
+  filter_env_depth: 0
+  filter_drive: 30
+  amp_level: 122
+  amp_level_velocity_sens: 35
+  amp_env_attack_time: 0
+  amp_env_decay_time: 48
+  amp_env_sustain_level: 0
+  amp_env_release_time: 40
+  lfo1_pitch_depth: 0
+  lfo1_filter_depth: 0
+  lfo1_amp_depth: 0
+  lfo2_pitch_depth: 0
+  lfo2_filter_depth: 0
+  lfo2_amp_depth: 0
+
+# --- Digital 3: Clock Tick (hat) ----------------------------------------------
+
+digital3_tone:
+  name: Clock Tick
+  tone_level: 100
+  mono_switch: OFF
+  portamento_switch: OFF
+  unison_switch: OFF
+  ring_switch: OFF
+  partial1_switch: ON
+  partial2_switch: ON
+  partial3_switch: OFF
+  analog_feel: 0
+  tone_mfx_switch: OFF
+
+digital3_partial1:            # the hat
+  osc_wave: NOISE
+  filter_mode: HPF
+  filter_slope: -24
+  filter_cutoff: 108
+  filter_resonance: 20
+  filter_env_depth: 0
+  amp_level: 92
+  amp_level_velocity_sens: 45
+  amp_env_attack_time: 0
+  amp_env_decay_time: 24
+  amp_env_sustain_level: 0
+  amp_env_release_time: 22
+  amp_pan: 0
+  lfo_pitch_depth: 0
+  lfo_filter_depth: 0
+  lfo_amp_depth: 0
+
+digital3_partial2:            # the clock's "tock"
+  osc_wave: TRI
+  osc_pitch: 0
+  osc_detune: 0
+  filter_mode: BYPASS
+  amp_level: 48
+  amp_level_velocity_sens: 45
+  amp_env_attack_time: 0
+  amp_env_decay_time: 15
+  amp_env_sustain_level: 0
+  amp_env_release_time: 15
+  amp_pan: 0
+  lfo_pitch_depth: 0
+  lfo_filter_depth: 0
+  lfo_amp_depth: 0
+
+# --- Digital 4: Snap (clap) ---------------------------------------------------
+
+digital4_tone:
+  name: Snap
+  tone_level: 104
+  mono_switch: OFF
+  portamento_switch: OFF
+  unison_switch: OFF
+  ring_switch: OFF
+  partial1_switch: ON
+  partial2_switch: OFF
+  partial3_switch: OFF
+  analog_feel: 0
+  tone_mfx_switch: OFF
+
+digital4_partial1:
+  osc_wave: NOISE
+  filter_mode: BPF
+  filter_slope: -12
+  filter_cutoff: 82
+  filter_resonance: 30
+  filter_env_depth: 0
+  amp_level: 110
+  amp_level_velocity_sens: 30
+  amp_env_attack_time: 0
+  amp_env_decay_time: 40
+  amp_env_sustain_level: 0
+  amp_env_release_time: 38
+  amp_pan: 0
+  lfo_pitch_depth: 0
+  lfo_filter_depth: 0
+  lfo_amp_depth: 0

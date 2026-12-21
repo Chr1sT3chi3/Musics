@@ -1,0 +1,112 @@
+# Divine Light demo: an ORIGINAL 80-second chant for the parts in divine-light.yaml.
+# It is not a transcription or arrangement of "Lux Divinare" or any other piece.
+#
+#   jdxa play patches/divine-light/demo.yaml            # sends the patch, then plays
+#   jdxa play patches/divine-light/demo.yaml --no-patch # notes only
+#   jdxa play patches/divine-light/demo.yaml -n         # print the timeline, send nothing
+#
+# D minor over a constant D drone, 54 BPM. It turns to D major at beat 56.
+#   beat 0   drone and bells      beat 8   the voice, alone
+#   beat 24  the choir joins      beat 40  the analog swell begins to open
+#   beat 56  D major: the light   beat 64  everything fades
+# Each note is [start beat, note or [chord], length in beats, optional velocity].
+
+tempo: 54
+patch: divine-light.yaml
+
+tracks:
+  - name: Throat Drone
+    channel: 2
+    velocity: 84
+    notes:
+      - [0, A2, 23.9]
+      - [24, A2, 23.9]
+      - [48, A2, 7.9]
+      - [56, A2, 16, 78]
+
+  - name: Throat Drone (analog 3)
+    channel: 6
+    velocity: 84
+    notes:
+      - [0, D2, 23.9]
+      - [24, D2, 23.9]
+      - [48, A1, 7.9]
+      - [56, D2, 16, 78]
+
+  - name: Solo Voice
+    channel: 1
+    velocity: 82
+    notes:
+      # phrases overlap inside (slurred) and leave a gap to breathe between
+      - [8, A3, 2.1, 72]
+      - [10, D4, 3.1]
+      - [13, E4, 1.1]
+      - [14, F4, 1.6]
+      - [16, E4, 2.1]
+      - [18, C4, 1.1]
+      - [19, D4, 3.5, 76]
+      - [24, F4, 2.1, 84]
+      - [26, A4, 3.1, 90]
+      - [29, G4, 1.1]
+      - [30, F4, 1.5]
+      - [32, D4, 2.1]
+      - [34, F4, 2.1]
+      - [36, Bb4, 2.1, 92]
+      - [38, A4, 1.5, 86]
+      - [40, G4, 2.1, 88]
+      - [42, C5, 3.1, 98]
+      - [45, Bb4, 1.1, 92]
+      - [46, A4, 1.5, 88]
+      - [48, A4, 2.1, 94]
+      - [50, D5, 2.1, 102]
+      - [52, "C#5", 1.1, 100]
+      - [53, E5, 3.1, 110]
+      - [56, "F#5", 5.1, 112]     # the light
+      - [61, E5, 1.1, 92]
+      - [62, D5, 6, 84]
+
+  - name: Amp Choir
+    channel: 3
+    velocity: 80
+    notes:
+      - [24, [D3, A3, D4, F4], 8, 70]
+      - [32, [D3, Bb3, D4, F4], 8]
+      - [40, [E3, G3, C4, E4], 8, 86]
+      - [48, [E3, A3, D4, E4], 4, 92]
+      - [52, [E3, A3, "C#4", E4], 4, 98]
+      - [56, [D3, A3, D4, "F#4"], 16, 104]
+
+  - name: First Light swell
+    channel: 5
+    velocity: 88
+    notes:
+      - [40, G3, 8, 76]
+      - [48, E3, 8, 90]
+      - [56, A3, 12, 112]
+
+  - name: First Light swell (analog 4)
+    channel: 7
+    velocity: 88
+    notes:
+      - [40, C3, 8, 76]
+      - [48, A2, 8, 90]
+      - [56, D3, 12, 112]
+
+  - name: Halo Bell
+    channel: 4
+    velocity: 72
+    notes:
+      - [0, D4, 4, 80]
+      - [4, A4, 4, 62]
+      - [8, D4, 4]
+      - [16, D4, 4]
+      - [22, A4, 2, 58]
+      - [24, D4, 4, 78]
+      - [32, Bb4, 4]
+      - [40, G4, 4]
+      - [48, A4, 4, 80]
+      - [56, D5, 4, 96]
+      - [58, A5, 4, 78]
+      - [60, "F#5", 4, 74]
+      - [64, D5, 4, 64]
+      - [68, A5, 4, 50]

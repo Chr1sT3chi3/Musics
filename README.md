@@ -6,6 +6,8 @@ New here? The [guide](docs/GUIDE.md) explains how the MIDI interface works (port
 notes and CC, Roland SysEx, addresses and checksums) and how to build new sounds
 as patch files and play them with `jdxa send` and `jdxa play`.
 Le guide existe aussi [en français](docs/GUIDE.fr.md).
+Pour créer des sons et des morceaux multipistes, sur le synthé, avec `jdxa` ou dans un DAW :
+[guide des sons et des morceaux](docs/GUIDE-SONS-ET-MORCEAUX.fr.md) (en français).
 
 ## `jdxa`: control the JD-XA from Windows or macOS
 
@@ -151,7 +153,7 @@ press WRITE on the synth.
 
 ### Sequences and the Neon Rain demo
 
-`patches/neon-rain/` holds a four-part program in a dark, cinematic, 80s
+`patches/neon-rain/` holds a program with four sounds in a dark, cinematic, 80s
 film-synth style (brassy swell, super-saw pad, sub bass, glassy bell) and an
 original 30-second demo phrase that shows it off:
 

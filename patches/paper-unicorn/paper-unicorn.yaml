@@ -1,0 +1,420 @@
+# Paper Unicorn: a tender, dreamlike program that imitates the kinds of sound heard in
+# Vangelis's "Rachel's Song" (Blade Runner): a breathy wordless female voice over
+# harp-like synth figures, soft strings and distant chimes.
+# Programmed from general knowledge of the piece, not from the recording.
+# Original sound design; not a copy of any existing patch.
+#
+#   jdxa send patches/paper-unicorn/paper-unicorn.yaml -v   # load the sound
+#   jdxa play patches/paper-unicorn/song.yaml               # load it and play the song
+#
+# It edits the temporary program only. Press WRITE on the JD-XA to keep it.
+#
+# Parts and MIDI channels:
+#   ch 1  digital 1  "Soft Soprano"  breathy wordless voice, one note at a time
+#   ch 2  analog 2   "Velvet Bass"   soft low notes
+#   ch 3  digital 2  "Silk Strings"  slow pad
+#   ch 4  digital 3  "Glass Harp"    plucked arpeggios
+#   ch 5  analog 1   "Amber Brass"   gentle analog brass
+#   ch 6  digital 4  "Far Chime"     distant bell
+#   ch 7  analog 3   "Amber Brass"   second note of the brass chords
+# Analog parts play one note each, hence the copy on analog 3. Analog 4 is muted.
+
+name: PaperUnicorn
+
+program: { level: 100, tempo: 66 }
+reverb: { switch: ON, level: 120 }
+delay: { switch: ON, level: 42 }
+
+# --- Part settings ------------------------------------------------------------
+
+digital1: { receive_channel: 1, level: 100, pan: 0, octave_shift: 0, legato: TONE, portamento: TONE, portamento_time: 128, reverb_send: 122, mute: OFF }
+analog2: { receive_channel: 2, level: 94, pan: 0, octave_shift: 0, reverb_send: 30, mute: OFF }
+digital2: { receive_channel: 3, level: 80, pan: 0, octave_shift: 0, reverb_send: 115, mute: OFF }
+digital3: { receive_channel: 4, level: 86, pan: -12, octave_shift: 0, reverb_send: 108, mute: OFF }
+analog1: { receive_channel: 5, level: 78, pan: 10, octave_shift: 0, reverb_send: 112, mute: OFF }
+digital4: { receive_channel: 6, level: 72, pan: 22, octave_shift: 0, reverb_send: 127, mute: OFF }
+# Each analog part plays one note at a time, so the two-note brass chords are shared out
+# over analog 1 and 3, which play the same Amber Brass tone (see the end of the file).
+analog3: { receive_channel: 7, level: 78, pan: 10, octave_shift: 0, reverb_send: 112, mute: OFF }
+analog4: { mute: MUTE }
+
+# --- Digital 1: Soft Soprano --------------------------------------------------
+
+digital1_tone:
+  name: Soft Soprano
+  tone_level: 106
+  mono_switch: ON
+  legato_switch: ON
+  portamento_switch: ON
+  unison_switch: OFF
+  ring_switch: OFF
+  partial1_switch: ON
+  partial2_switch: ON
+  partial3_switch: ON
+  analog_feel: 30
+  tone_mfx_switch: OFF
+  portamento_mode: LEGATO
+  portamento_time: 26
+
+digital1_partial1:            # the note: soft and flute-like
+  osc_wave: TRI
+  osc_pitch: 0
+  osc_detune: 0
+  filter_mode: LPF
+  filter_slope: -12
+  filter_cutoff: 72
+  filter_cutoff_keyfollow: 40
+  filter_resonance: 0
+  filter_env_depth: 0
+  amp_level: 108
+  amp_level_velocity_sens: 20
+  amp_env_attack_time: 46
+  amp_env_decay_time: 90
+  amp_env_sustain_level: 114
+  amp_env_release_time: 76
+  amp_pan: 0
+  lfo_shape: SIN
+  lfo_rate: 66
+  lfo_fade_time: 86
+  lfo_key_trigger: ON
+  lfo_pitch_depth: 4
+  lfo_filter_depth: 0
+  lfo_amp_depth: 0
+
+digital1_partial2:            # the mouth: a gentle "ooh/ah"
+  osc_wave: SAW
+  osc_pitch: 0
+  osc_detune: 4
+  filter_mode: BPF
+  filter_slope: -24
+  filter_cutoff: 70         # higher = more "ah"
+  filter_cutoff_keyfollow: 0
+  filter_resonance: 48
+  filter_env_depth: 0
+  amp_level: 72
+  amp_level_velocity_sens: 20
+  amp_env_attack_time: 54
+  amp_env_decay_time: 90
+  amp_env_sustain_level: 110
+  amp_env_release_time: 74
+  amp_pan: 0
+  lfo_shape: SIN
+  lfo_rate: 66
+  lfo_fade_time: 86
+  lfo_key_trigger: ON
+  lfo_pitch_depth: 4
+  lfo_filter_depth: 2
+  lfo_amp_depth: 0
+
+digital1_partial3:            # plenty of breath
+  osc_wave: NOISE
+  osc_pitch: 0
+  osc_detune: 0
+  filter_mode: BPF
+  filter_slope: -12
+  filter_cutoff: 94
+  filter_cutoff_keyfollow: 0
+  filter_resonance: 24
+  filter_env_depth: 0
+  amp_level: 34             # raise for a breathier voice
+  amp_level_velocity_sens: 20
+  amp_env_attack_time: 34
+  amp_env_decay_time: 85
+  amp_env_sustain_level: 78
+  amp_env_release_time: 78
+  amp_pan: 0
+  lfo_shape: SIN
+  lfo_rate: 60
+  lfo_fade_time: 0
+  lfo_pitch_depth: 0
+  lfo_filter_depth: 0
+  lfo_amp_depth: 0
+
+
+# --- Digital 2: Silk Strings (pad) --------------------------------------------
+
+digital2_tone:
+  name: Silk Strings
+  tone_level: 106
+  mono_switch: OFF
+  legato_switch: OFF
+  portamento_switch: OFF
+  unison_switch: OFF
+  ring_switch: OFF
+  partial1_switch: ON
+  partial2_switch: ON
+  partial3_switch: OFF
+  analog_feel: 50
+  tone_mfx_switch: OFF
+
+digital2_partial1:
+  osc_wave: SUPER-SAW
+  super_saw_detune: 52
+  osc_pitch: 0
+  osc_detune: 0
+  filter_mode: LPF
+  filter_slope: -24
+  filter_cutoff: 54
+  filter_cutoff_keyfollow: 30
+  filter_resonance: 8
+  filter_env_depth: 0
+  amp_level: 94
+  amp_level_velocity_sens: 20
+  amp_env_attack_time: 84
+  amp_env_decay_time: 90
+  amp_env_sustain_level: 118
+  amp_env_release_time: 98
+  amp_pan: -26
+  lfo_shape: TRI
+  lfo_rate: 12
+  lfo_fade_time: 0
+  lfo_pitch_depth: 0
+  lfo_filter_depth: 6
+  lfo_amp_depth: 0
+
+digital2_partial2:            # hollow layer on the other side
+  osc_wave: TRI
+  osc_pitch: 0
+  osc_detune: 9
+  filter_mode: LPF
+  filter_slope: -12
+  filter_cutoff: 72
+  filter_cutoff_keyfollow: 0
+  filter_resonance: 0
+  filter_env_depth: 0
+  amp_level: 72
+  amp_level_velocity_sens: 20
+  amp_env_attack_time: 90
+  amp_env_decay_time: 90
+  amp_env_sustain_level: 114
+  amp_env_release_time: 100
+  amp_pan: 26
+  lfo_shape: SIN
+  lfo_rate: 24
+  lfo_fade_time: 0
+  lfo_pitch_depth: 2
+  lfo_filter_depth: 0
+  lfo_amp_depth: 0
+
+
+# --- Digital 3: Glass Harp (arpeggio) -----------------------------------------
+
+digital3_tone:
+  name: Glass Harp
+  tone_level: 106
+  mono_switch: OFF
+  legato_switch: OFF
+  portamento_switch: OFF
+  unison_switch: OFF
+  ring_switch: OFF
+  partial1_switch: ON
+  partial2_switch: ON
+  partial3_switch: OFF
+  analog_feel: 8
+  tone_mfx_switch: OFF
+
+digital3_partial1:            # the string
+  osc_wave: TRI
+  osc_pitch: 0
+  osc_detune: 0
+  filter_mode: LPF
+  filter_slope: -24
+  filter_cutoff: 66
+  filter_cutoff_keyfollow: 40
+  filter_resonance: 10
+  filter_env_velocity_sens: 25
+  filter_env_attack_time: 0
+  filter_env_decay_time: 52
+  filter_env_sustain_level: 0
+  filter_env_release_time: 55
+  filter_env_depth: 22
+  amp_level: 108
+  amp_level_velocity_sens: 35
+  amp_env_attack_time: 0
+  amp_env_decay_time: 74
+  amp_env_sustain_level: 0
+  amp_env_release_time: 78
+  amp_pan: -10
+  lfo_shape: SIN
+  lfo_rate: 60
+  lfo_fade_time: 0
+  lfo_pitch_depth: 0
+  lfo_filter_depth: 0
+  lfo_amp_depth: 0
+
+digital3_partial2:            # a glint of glass, an octave up
+  osc_wave: SINE
+  osc_pitch: 12
+  osc_detune: 7
+  filter_mode: BYPASS
+  filter_slope: -24
+  filter_cutoff_keyfollow: 0
+  filter_resonance: 0
+  filter_env_depth: 0
+  amp_level: 58
+  amp_level_velocity_sens: 40
+  amp_env_attack_time: 0
+  amp_env_decay_time: 56
+  amp_env_sustain_level: 0
+  amp_env_release_time: 66
+  amp_pan: 12
+  lfo_shape: SIN
+  lfo_rate: 60
+  lfo_fade_time: 0
+  lfo_pitch_depth: 0
+  lfo_filter_depth: 0
+  lfo_amp_depth: 0
+
+
+# --- Digital 4: Far Chime -----------------------------------------------------
+
+digital4_tone:
+  name: Far Chime
+  tone_level: 106
+  mono_switch: OFF
+  legato_switch: OFF
+  portamento_switch: OFF
+  unison_switch: OFF
+  ring_switch: OFF
+  partial1_switch: ON
+  partial2_switch: ON
+  partial3_switch: OFF
+  analog_feel: 10
+  tone_mfx_switch: OFF
+
+digital4_partial1:
+  osc_wave: SINE
+  osc_pitch: 0
+  osc_detune: 0
+  filter_mode: BYPASS
+  filter_slope: -24
+  filter_cutoff_keyfollow: 0
+  filter_resonance: 0
+  filter_env_depth: 0
+  amp_level: 102
+  amp_level_velocity_sens: 30
+  amp_env_attack_time: 0
+  amp_env_decay_time: 98
+  amp_env_sustain_level: 0
+  amp_env_release_time: 102
+  amp_pan: 0
+  lfo_shape: SIN
+  lfo_rate: 52
+  lfo_fade_time: 0
+  lfo_pitch_depth: 0
+  lfo_filter_depth: 0
+  lfo_amp_depth: 6
+
+digital4_partial2:            # bright partial that dies first
+  osc_wave: SINE
+  osc_pitch: 19
+  osc_detune: 10
+  filter_mode: BYPASS
+  filter_slope: -24
+  filter_cutoff_keyfollow: 0
+  filter_resonance: 0
+  filter_env_depth: 0
+  amp_level: 44
+  amp_level_velocity_sens: 40
+  amp_env_attack_time: 0
+  amp_env_decay_time: 60
+  amp_env_sustain_level: 0
+  amp_env_release_time: 74
+  amp_pan: 0
+  lfo_shape: SIN
+  lfo_rate: 60
+  lfo_fade_time: 0
+  lfo_pitch_depth: 0
+  lfo_filter_depth: 0
+  lfo_amp_depth: 0
+
+
+# --- Analog 1: Amber Brass ----------------------------------------------------
+
+analog1_tone: &amber_brass
+  name: Amber Brass
+  unison_switch: OFF
+  legato_switch: OFF
+  portamento_switch: OFF
+  osc_sync_switch: OFF
+  osc_ring_switch: OFF
+  osc_cross_modulation_depth: 0
+  lfo1_pitch_depth: 3
+  lfo1_filter_depth: 0
+  lfo1_amp_depth: 0
+  lfo2_pitch_depth: 0
+  lfo2_filter_depth: 0
+  lfo2_amp_depth: 0
+  osc1_waveform: SAW
+  osc1_pitch_coarse: 0
+  osc1_pitch_fine: -5
+  osc1_level: 112
+  osc2_waveform: SAW
+  osc2_pitch_coarse: 0
+  osc2_pitch_fine: 6
+  osc2_level: 106
+  aux_level: 0
+  filter_type: LPF2
+  filter_cutoff: 38
+  filter_cutoff_keyfollow: 40
+  filter_resonance: 14
+  filter_env_velocity_sens: 25
+  filter_env_attack_time: 74 # the slow brass swell
+  filter_env_decay_time: 88
+  filter_env_sustain_level: 55
+  filter_env_release_time: 82
+  filter_env_depth: 30
+  filter_drive: 8
+  amp_level: 106
+  amp_level_velocity_sens: 20
+  amp_env_attack_time: 52
+  amp_env_decay_time: 85
+  amp_env_sustain_level: 108
+  amp_env_release_time: 88
+  lfo1_shape: SIN
+  lfo1_rate: 44
+  lfo1_fade_time: 84
+  lfo1_pitch_destination: OSC1+2
+  lfo1_key_trigger: ON
+
+
+# --- Analog 2: Velvet Bass ----------------------------------------------------
+
+analog2_tone:
+  name: Velvet Bass
+  unison_switch: OFF
+  legato_switch: OFF
+  portamento_switch: OFF
+  osc_sync_switch: OFF
+  osc_ring_switch: OFF
+  osc_cross_modulation_depth: 0
+  lfo1_pitch_depth: 0
+  lfo1_filter_depth: 0
+  lfo1_amp_depth: 0
+  lfo2_pitch_depth: 0
+  lfo2_filter_depth: 0
+  lfo2_amp_depth: 0
+  osc1_waveform: TRI
+  osc1_pitch_coarse: 0
+  osc1_pitch_fine: 0
+  osc1_level: 120
+  osc2_waveform: SAW
+  osc2_pitch_coarse: 0
+  osc2_pitch_fine: 3
+  osc2_level: 48
+  aux_level: 0
+  filter_type: LPF2
+  filter_cutoff: 38
+  filter_cutoff_keyfollow: 20
+  filter_resonance: 5
+  filter_env_depth: 0
+  filter_drive: 8
+  amp_level: 110
+  amp_env_attack_time: 24
+  amp_env_decay_time: 90
+  amp_env_sustain_level: 105
+  amp_env_release_time: 66
+
+# --- Analog 3: a copy of Amber Brass, for the chord notes ---------------------
+
+analog3_tone: *amber_brass

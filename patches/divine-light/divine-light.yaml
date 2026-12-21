@@ -1,0 +1,358 @@
+# Divine Light: a sacred, electronic-choir program, made as a companion to the track
+# "Lux Divinare" from Leopold Ross's Blade Runner 2099 score (2026).
+# No description of that track was available, so this is an INTERPRETATION of its title
+# and of techniques Ross has described for the score as a whole: synthetic solo voices,
+# layered voices run through an amp, a guttural throat-singing drone, and bells.
+# Original sound design; not a copy of any existing patch or recording.
+#
+#   jdxa send patches/divine-light/divine-light.yaml -v   # load the sound
+#   jdxa play patches/divine-light/demo.yaml              # load it and play the demo
+#
+# It edits the temporary program only. Press WRITE on the JD-XA to keep it.
+#
+# Parts and MIDI channels:
+#   ch 1  digital 1  "Solo Voice"    mono synthetic singer
+#   ch 2  analog 1   "Throat Drone"  low drone with whistling, moving overtones
+#   ch 3  digital 2  "Amp Choir"     three-band "ah" choir
+#   ch 4  digital 3  "Halo Bell"     long, glassy bell
+#   ch 5  analog 2   "First Light"   slow swell that opens from dark to bright
+#   ch 6  analog 3   "Throat Drone"  second note of the drone
+#   ch 7  analog 4   "First Light"   second note of the swell
+# Analog parts play one note each, hence the copies on analog 3 and 4.
+# The other parts are muted.
+
+name: Divine Light
+
+program: { level: 100, tempo: 54 }
+reverb: { switch: ON, level: 122 }
+delay: { switch: ON, level: 35 }
+
+# --- Part settings ------------------------------------------------------------
+
+digital1: { receive_channel: 1, level: 92, pan: 0, octave_shift: 0, legato: TONE, portamento: TONE, portamento_time: 128, reverb_send: 125, mute: OFF }
+analog1: { receive_channel: 2, level: 94, pan: 0, octave_shift: 0, reverb_send: 60, mute: OFF }
+digital2: { receive_channel: 3, level: 92, pan: 0, octave_shift: 0, reverb_send: 122, mute: OFF }
+digital3: { receive_channel: 4, level: 78, pan: 14, octave_shift: 0, reverb_send: 127, mute: OFF }
+analog2: { receive_channel: 5, level: 88, pan: 0, octave_shift: 0, reverb_send: 105, mute: OFF }
+# Each analog part plays one note at a time, so the two-note chords are shared out:
+# analog 3 copies Throat Drone and analog 4 copies First Light (see the end of the file).
+analog3: { receive_channel: 6, level: 94, pan: 0, octave_shift: 0, reverb_send: 60, mute: OFF }
+analog4: { receive_channel: 7, level: 88, pan: 0, octave_shift: 0, reverb_send: 105, mute: OFF }
+digital4: { mute: MUTE }
+
+# --- Digital 1: Solo Voice ----------------------------------------------------
+
+digital1_tone:
+  name: Solo Voice
+  tone_level: 106
+  mono_switch: ON
+  legato_switch: ON
+  portamento_switch: ON
+  portamento_mode: LEGATO
+  portamento_time: 38         # a singer's slur, not a long slide
+  unison_switch: OFF
+  ring_switch: OFF
+  partial1_switch: ON
+  partial2_switch: ON
+  partial3_switch: ON
+  analog_feel: 35
+  tone_mfx_switch: OFF
+
+digital1_partial1:            # pure head voice
+  osc_wave: TRI
+  osc_pitch: 0
+  osc_detune: 0
+  filter_mode: LPF
+  filter_slope: -12
+  filter_cutoff: 76
+  filter_cutoff_keyfollow: 40
+  filter_resonance: 5
+  filter_env_depth: 0
+  amp_level: 106
+  amp_level_velocity_sens: 20
+  amp_env_attack_time: 50
+  amp_env_decay_time: 90
+  amp_env_sustain_level: 115
+  amp_env_release_time: 80
+  amp_pan: 0
+  lfo_shape: SIN
+  lfo_rate: 68
+  lfo_fade_time: 78
+  lfo_key_trigger: ON
+  lfo_pitch_depth: 5
+  lfo_filter_depth: 0
+  lfo_amp_depth: 3
+
+digital1_partial2:            # "ah" resonance
+  osc_wave: SAW
+  osc_pitch: 0
+  osc_detune: 3
+  filter_mode: BPF
+  filter_slope: -24
+  filter_cutoff: 78
+  filter_cutoff_keyfollow: 0  # fixed, like the shape of a mouth
+  filter_resonance: 55
+  filter_env_attack_time: 60
+  filter_env_decay_time: 90
+  filter_env_sustain_level: 80
+  filter_env_release_time: 80
+  filter_env_depth: 6
+  amp_level: 88
+  amp_level_velocity_sens: 30
+  amp_env_attack_time: 56
+  amp_env_decay_time: 90
+  amp_env_sustain_level: 112
+  amp_env_release_time: 78
+  amp_pan: 0
+  lfo_shape: SIN
+  lfo_rate: 68
+  lfo_fade_time: 78
+  lfo_key_trigger: ON
+  lfo_pitch_depth: 5
+  lfo_filter_depth: 3
+  lfo_amp_depth: 0
+
+digital1_partial3:            # breath
+  osc_wave: NOISE
+  filter_mode: BPF
+  filter_slope: -12
+  filter_cutoff: 92
+  filter_resonance: 30
+  filter_env_depth: 0
+  amp_level: 18
+  amp_level_velocity_sens: 20
+  amp_env_attack_time: 35
+  amp_env_decay_time: 80
+  amp_env_sustain_level: 70
+  amp_env_release_time: 78
+  amp_pan: 0
+  lfo_pitch_depth: 0
+  lfo_filter_depth: 0
+  lfo_amp_depth: 0
+
+# --- Analog 1: Throat Drone ---------------------------------------------------
+
+analog1_tone: &throat_drone
+  name: Throat Drone
+  unison_switch: OFF
+  legato_switch: OFF
+  portamento_switch: OFF
+  osc1_waveform: SAW
+  osc1_pitch_coarse: 0
+  osc1_pitch_fine: -3
+  osc1_level: 115
+  osc2_waveform: PW-SQR
+  osc2_pitch_coarse: 0
+  osc2_pitch_fine: 4
+  osc2_pulse_width: 85        # thin and nasal
+  osc2_level: 95
+  osc_sync_switch: OFF
+  osc_ring_switch: OFF
+  osc_cross_modulation_depth: 0
+  aux_level: 5
+  aux_source: PINK
+  filter_type: LPF2
+  filter_cutoff: 50
+  filter_cutoff_keyfollow: 0
+  filter_resonance: 84        # picks out single overtones, like throat singing
+  filter_env_attack_time: 100
+  filter_env_decay_time: 110
+  filter_env_sustain_level: 70
+  filter_env_release_time: 90
+  filter_env_depth: 8
+  filter_drive: 55            # the growl
+  amp_level: 100
+  amp_env_attack_time: 78
+  amp_env_decay_time: 90
+  amp_env_sustain_level: 115
+  amp_env_release_time: 92
+  lfo1_shape: TRI
+  lfo1_rate: 12               # the overtones climb and fall slowly
+  lfo1_pitch_depth: 0
+  lfo1_filter_depth: 14
+  lfo1_amp_depth: 0
+  lfo2_pitch_depth: 0
+  lfo2_filter_depth: 0
+  lfo2_amp_depth: 0
+
+# --- Digital 2: Amp Choir -----------------------------------------------------
+# Three copies of the choir, each through a band near one resonance of an "ah".
+
+digital2_tone:
+  name: Amp Choir
+  tone_level: 108
+  mono_switch: OFF
+  portamento_switch: OFF
+  unison_switch: OFF
+  ring_switch: OFF
+  partial1_switch: ON
+  partial2_switch: ON
+  partial3_switch: ON
+  analog_feel: 70             # singers are never perfectly in tune
+  tone_mfx_switch: OFF
+
+digital2_partial1:            # chest: warm low body
+  osc_wave: SUPER-SAW
+  super_saw_detune: 50
+  osc_pitch: 0
+  osc_detune: 0
+  filter_mode: LPF
+  filter_slope: -24
+  filter_cutoff: 52
+  filter_cutoff_keyfollow: 20
+  filter_resonance: 15
+  filter_env_depth: 0
+  amp_level: 96
+  amp_env_attack_time: 76
+  amp_env_decay_time: 90
+  amp_env_sustain_level: 118
+  amp_env_release_time: 96
+  amp_pan: 0
+  lfo_shape: SIN
+  lfo_rate: 15
+  lfo_pitch_depth: 0
+  lfo_filter_depth: 3
+  lfo_amp_depth: 0
+
+digital2_partial2:            # mouth: the "ah"
+  osc_wave: SUPER-SAW
+  super_saw_detune: 62
+  osc_pitch: 0
+  osc_detune: -7
+  filter_mode: BPF
+  filter_slope: -24
+  filter_cutoff: 75
+  filter_cutoff_keyfollow: 0
+  filter_resonance: 58
+  filter_env_depth: 0
+  amp_level: 92
+  amp_env_attack_time: 82
+  amp_env_decay_time: 90
+  amp_env_sustain_level: 116
+  amp_env_release_time: 98
+  amp_pan: -30
+  lfo_shape: SIN
+  lfo_rate: 61
+  lfo_pitch_depth: 2
+  lfo_filter_depth: 2
+  lfo_amp_depth: 0
+
+digital2_partial3:            # air: brighter upper resonance
+  osc_wave: SUPER-SAW
+  super_saw_detune: 70
+  osc_pitch: 0
+  osc_detune: 8
+  filter_mode: BPF
+  filter_slope: -24
+  filter_cutoff: 94
+  filter_cutoff_keyfollow: 0
+  filter_resonance: 50
+  filter_env_depth: 0
+  amp_level: 58
+  amp_env_attack_time: 90
+  amp_env_decay_time: 90
+  amp_env_sustain_level: 112
+  amp_env_release_time: 102
+  amp_pan: 30
+  lfo_shape: SIN
+  lfo_rate: 57
+  lfo_pitch_depth: 2
+  lfo_filter_depth: 2
+  lfo_amp_depth: 0
+
+# --- Digital 3: Halo Bell -----------------------------------------------------
+
+digital3_tone:
+  name: Halo Bell
+  tone_level: 102
+  mono_switch: OFF
+  portamento_switch: OFF
+  unison_switch: OFF
+  ring_switch: OFF
+  partial1_switch: ON
+  partial2_switch: ON
+  partial3_switch: OFF
+  analog_feel: 10
+  tone_mfx_switch: OFF
+
+digital3_partial1:
+  osc_wave: SINE
+  osc_pitch: 0
+  osc_detune: 0
+  filter_mode: BYPASS
+  amp_level: 108
+  amp_level_velocity_sens: 30
+  amp_env_attack_time: 2
+  amp_env_decay_time: 100
+  amp_env_sustain_level: 0
+  amp_env_release_time: 102
+  amp_pan: -10
+  lfo_shape: SIN
+  lfo_rate: 48
+  lfo_pitch_depth: 0
+  lfo_filter_depth: 0
+  lfo_amp_depth: 8            # the halo: a slow shimmer
+
+digital3_partial2:            # church-bell partial, slightly sour
+  osc_wave: SINE
+  osc_pitch: 15
+  osc_detune: 14
+  filter_mode: BYPASS
+  amp_level: 52
+  amp_level_velocity_sens: 40
+  amp_env_attack_time: 0
+  amp_env_decay_time: 72
+  amp_env_sustain_level: 0
+  amp_env_release_time: 80
+  amp_pan: 16
+  lfo_pitch_depth: 0
+  lfo_filter_depth: 0
+  lfo_amp_depth: 0
+
+# --- Analog 2: First Light ----------------------------------------------------
+
+analog2_tone: &first_light
+  name: First Light
+  unison_switch: OFF
+  legato_switch: OFF
+  portamento_switch: OFF
+  osc1_waveform: SAW
+  osc1_pitch_coarse: 0
+  osc1_pitch_fine: -7
+  osc1_level: 112
+  osc2_waveform: SAW
+  osc2_pitch_coarse: 12
+  osc2_pitch_fine: 6
+  osc2_level: 82
+  osc_sync_switch: OFF
+  osc_ring_switch: OFF
+  osc_cross_modulation_depth: 0
+  aux_level: 0
+  filter_type: LPF2
+  filter_cutoff: 32
+  filter_cutoff_keyfollow: 30
+  filter_resonance: 14
+  filter_env_velocity_sens: 25
+  filter_env_attack_time: 104 # the sunrise: raise for a slower one
+  filter_env_decay_time: 100
+  filter_env_sustain_level: 95
+  filter_env_release_time: 95
+  filter_env_depth: 42
+  filter_drive: 10
+  amp_level: 104
+  amp_level_velocity_sens: 20
+  amp_env_attack_time: 82
+  amp_env_decay_time: 90
+  amp_env_sustain_level: 118
+  amp_env_release_time: 100
+  lfo1_pitch_depth: 0
+  lfo1_filter_depth: 0
+  lfo1_amp_depth: 0
+  lfo2_pitch_depth: 0
+  lfo2_filter_depth: 0
+  lfo2_amp_depth: 0
+
+# --- Analog 3 and 4: copies of Throat Drone and First Light, for chord notes --
+
+analog3_tone: *throat_drone
+analog4_tone: *first_light

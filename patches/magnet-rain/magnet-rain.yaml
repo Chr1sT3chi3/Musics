@@ -1,0 +1,308 @@
+# Magnet Rain: a dark, rain-soaked program inspired by the mood of "2099", the
+# opening track of Leopold Ross's Blade Runner 2099 score (2026): low electronics
+# falling like rain, then a gliding, half-human synth voice.
+# Built from written descriptions of that track, not from the recording.
+# Original sound design; not a copy of any existing patch.
+#
+#   jdxa send patches/magnet-rain/magnet-rain.yaml -v   # load the sound
+#   jdxa play patches/magnet-rain/demo.yaml             # load it and play the demo
+#
+# It edits the temporary program only. Press WRITE on the JD-XA to keep it.
+#
+# Parts and MIDI channels:
+#   ch 1  digital 1  "Magnet Voice"  mono gliding lead, between a voice and a sax
+#   ch 2  analog 1   "Deep City"     low drone with a slowly moving filter
+#   ch 3  digital 2  "Smog Layer"    wide, dim pad
+#   ch 4  digital 3  "Low Rain"      short, low drops
+# The other parts are muted.
+
+name: Magnet Rain
+
+program:
+  level: 100
+  tempo: 60
+
+reverb: { switch: ON, level: 118 }
+delay: { switch: ON, level: 55 }
+
+# --- Part settings ------------------------------------------------------------
+
+digital1: { receive_channel: 1, level: 98, pan: 0, octave_shift: 0, legato: TONE, portamento: TONE, portamento_time: 128, reverb_send: 120, mute: OFF }
+analog1: { receive_channel: 2, level: 100, pan: 0, octave_shift: 0, reverb_send: 45, mute: OFF }
+digital2: { receive_channel: 3, level: 82, pan: 0, octave_shift: 0, reverb_send: 120, mute: OFF }
+digital3: { receive_channel: 4, level: 86, pan: 0, octave_shift: 0, reverb_send: 127, mute: OFF }
+analog2: { mute: MUTE }
+analog3: { mute: MUTE }
+analog4: { mute: MUTE }
+digital4: { mute: MUTE }
+
+# --- Digital 1: Magnet Voice --------------------------------------------------
+# Overlap the notes: legato makes the pitch slide like a hand moving in the air.
+
+digital1_tone:
+  name: Magnet Voice
+  tone_level: 108
+  mono_switch: ON
+  legato_switch: ON
+  portamento_switch: ON
+  portamento_mode: LEGATO
+  portamento_time: 62         # raise for longer slides
+  unison_switch: OFF
+  ring_switch: OFF
+  partial1_switch: ON
+  partial2_switch: ON
+  partial3_switch: ON
+  analog_feel: 45
+  tone_mfx_switch: OFF
+
+digital1_partial1:            # dark body
+  osc_wave: SAW
+  osc_pitch: 0
+  osc_detune: -4
+  filter_mode: LPF
+  filter_slope: -24
+  filter_cutoff: 56
+  filter_cutoff_keyfollow: 40
+  filter_resonance: 20
+  filter_env_velocity_sens: 25
+  filter_env_attack_time: 72
+  filter_env_decay_time: 90
+  filter_env_sustain_level: 65
+  filter_env_release_time: 85
+  filter_env_depth: 20
+  amp_level: 100
+  amp_level_velocity_sens: 20
+  amp_env_attack_time: 55
+  amp_env_decay_time: 90
+  amp_env_sustain_level: 112
+  amp_env_release_time: 88
+  amp_pan: 0
+  lfo_shape: SIN
+  lfo_rate: 66
+  lfo_fade_time: 80           # vibrato arrives late, like a singer's
+  lfo_key_trigger: ON
+  lfo_pitch_depth: 5
+  lfo_filter_depth: 4
+  lfo_amp_depth: 0
+
+digital1_partial2:            # resonant band: the vowel / reed colour
+  osc_wave: PW-SQR
+  osc_pulse_width: 70
+  osc_pulse_width_mod_depth: 25
+  osc_pitch: 0
+  osc_detune: 5
+  filter_mode: BPF
+  filter_slope: -12
+  filter_cutoff: 72
+  filter_cutoff_keyfollow: 10 # nearly fixed, as in a real mouth
+  filter_resonance: 62
+  filter_env_attack_time: 80
+  filter_env_decay_time: 100
+  filter_env_sustain_level: 60
+  filter_env_release_time: 90
+  filter_env_depth: 10
+  amp_level: 84
+  amp_level_velocity_sens: 25
+  amp_env_attack_time: 62
+  amp_env_decay_time: 90
+  amp_env_sustain_level: 110
+  amp_env_release_time: 85
+  amp_pan: 0
+  lfo_shape: SIN
+  lfo_rate: 63
+  lfo_fade_time: 85
+  lfo_key_trigger: ON
+  lfo_pitch_depth: 5
+  lfo_filter_depth: 6
+  lfo_amp_depth: 0
+
+digital1_partial3:            # breath
+  osc_wave: NOISE
+  filter_mode: BPF
+  filter_slope: -12
+  filter_cutoff: 84
+  filter_resonance: 35
+  filter_env_depth: 0
+  amp_level: 24
+  amp_level_velocity_sens: 35
+  amp_env_attack_time: 40
+  amp_env_decay_time: 75
+  amp_env_sustain_level: 60
+  amp_env_release_time: 75
+  amp_pan: 0
+  lfo_pitch_depth: 0
+  lfo_filter_depth: 0
+  lfo_amp_depth: 0
+
+# --- Analog 1: Deep City (drone) ----------------------------------------------
+
+analog1_tone:
+  name: Deep City
+  unison_switch: OFF
+  legato_switch: OFF
+  portamento_switch: OFF
+  osc1_waveform: SAW
+  osc1_pitch_coarse: 0
+  osc1_pitch_fine: -5
+  osc1_level: 112
+  osc2_waveform: SAW
+  osc2_pitch_coarse: 0
+  osc2_pitch_fine: 6          # slow beating between the two saws
+  osc2_level: 108
+  osc_sync_switch: OFF
+  osc_ring_switch: OFF
+  osc_cross_modulation_depth: 0
+  aux_level: 8
+  aux_source: PINK
+  filter_type: LPF3
+  filter_cutoff: 34
+  filter_cutoff_keyfollow: 20
+  filter_resonance: 16
+  filter_env_attack_time: 90
+  filter_env_decay_time: 100
+  filter_env_sustain_level: 60
+  filter_env_release_time: 90
+  filter_env_depth: 12
+  filter_drive: 35
+  amp_level: 110
+  amp_env_attack_time: 70
+  amp_env_decay_time: 90
+  amp_env_sustain_level: 115
+  amp_env_release_time: 90
+  lfo1_shape: TRI
+  lfo1_rate: 6                # very slow filter movement
+  lfo1_pitch_depth: 0
+  lfo1_filter_depth: 9
+  lfo1_amp_depth: 0
+  lfo2_pitch_depth: 0
+  lfo2_filter_depth: 0
+  lfo2_amp_depth: 0
+
+# --- Digital 2: Smog Layer (pad) ----------------------------------------------
+
+digital2_tone:
+  name: Smog Layer
+  tone_level: 104
+  mono_switch: OFF
+  portamento_switch: OFF
+  unison_switch: OFF
+  ring_switch: OFF
+  partial1_switch: ON
+  partial2_switch: ON
+  partial3_switch: OFF
+  analog_feel: 55
+  tone_mfx_switch: OFF
+
+digital2_partial1:
+  osc_wave: SUPER-SAW
+  super_saw_detune: 60
+  osc_pitch: 0
+  osc_detune: 0
+  filter_mode: LPF
+  filter_slope: -24
+  filter_cutoff: 46
+  filter_cutoff_keyfollow: 30
+  filter_resonance: 12
+  filter_env_attack_time: 105
+  filter_env_decay_time: 105
+  filter_env_sustain_level: 70
+  filter_env_release_time: 100
+  filter_env_depth: 14
+  amp_level: 98
+  amp_env_attack_time: 92
+  amp_env_decay_time: 90
+  amp_env_sustain_level: 118
+  amp_env_release_time: 106
+  amp_pan: -28
+  lfo_shape: TRI
+  lfo_rate: 10
+  lfo_pitch_depth: 0
+  lfo_filter_depth: 8
+  lfo_amp_depth: 0
+
+digital2_partial2:            # hollow layer on the other side
+  osc_wave: TRI
+  osc_pitch: 0
+  osc_detune: 11
+  filter_mode: LPF
+  filter_slope: -12
+  filter_cutoff: 66
+  filter_resonance: 0
+  filter_env_depth: 0
+  amp_level: 78
+  amp_env_attack_time: 98
+  amp_env_decay_time: 90
+  amp_env_sustain_level: 115
+  amp_env_release_time: 108
+  amp_pan: 28
+  lfo_shape: SIN
+  lfo_rate: 22
+  lfo_pitch_depth: 2
+  lfo_filter_depth: 0
+  lfo_amp_depth: 0
+
+# --- Digital 3: Low Rain (drops) ----------------------------------------------
+
+digital3_tone:
+  name: Low Rain
+  tone_level: 106
+  mono_switch: OFF
+  portamento_switch: OFF
+  unison_switch: OFF
+  ring_switch: OFF
+  partial1_switch: ON
+  partial2_switch: ON
+  partial3_switch: OFF
+  analog_feel: 30
+  tone_mfx_switch: OFF
+
+digital3_partial1:            # round drop; the pitch falls slightly as it lands
+  osc_wave: TRI
+  osc_pitch: 0
+  osc_detune: 0
+  osc_pitch_env_attack_time: 0
+  osc_pitch_env_decay: 22
+  osc_pitch_env_depth: 8
+  filter_mode: LPF
+  filter_slope: -24
+  filter_cutoff: 50
+  filter_cutoff_keyfollow: 30
+  filter_resonance: 40
+  filter_env_velocity_sens: 30
+  filter_env_attack_time: 0
+  filter_env_decay_time: 42
+  filter_env_sustain_level: 0
+  filter_env_release_time: 45
+  filter_env_depth: 28
+  amp_level: 110
+  amp_level_velocity_sens: 40
+  amp_env_attack_time: 0
+  amp_env_decay_time: 62
+  amp_env_sustain_level: 0
+  amp_env_release_time: 62
+  amp_pan: 0
+  lfo_shape: RND
+  lfo_rate: 70
+  lfo_pitch_depth: 0
+  lfo_filter_depth: 0
+  lfo_amp_depth: 0
+  lfo_pan_depth: 40           # scatters the drops left and right
+
+digital3_partial2:            # the splash
+  osc_wave: NOISE
+  filter_mode: BPF
+  filter_slope: -12
+  filter_cutoff: 90
+  filter_resonance: 25
+  filter_env_depth: 0
+  amp_level: 26
+  amp_level_velocity_sens: 40
+  amp_env_attack_time: 0
+  amp_env_decay_time: 24
+  amp_env_sustain_level: 0
+  amp_env_release_time: 24
+  amp_pan: 0
+  lfo_pitch_depth: 0
+  lfo_filter_depth: 0
+  lfo_amp_depth: 0
+  lfo_pan_depth: 0

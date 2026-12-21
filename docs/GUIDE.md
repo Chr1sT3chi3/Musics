@@ -524,7 +524,7 @@ When it sounds right, copy the values into the YAML file.
 ### Worked example: how Neon Rain is built
 
 [`patches/neon-rain/neon-rain.yaml`](../patches/neon-rain/neon-rain.yaml) is a
-four-part program. It's a useful model because it shows each layer of the
+program with four sounds. It's a useful model because it shows each layer of the
 format.
 
 **Program and effects.** It names the program, sets the tempo the demo uses,
@@ -546,9 +546,15 @@ analog1:  { receive_channel: 1, level: 105, pan: -10, reverb_send: 100, mute: OF
 analog2:  { receive_channel: 2, level: 112, pan: 0,   reverb_send: 25,  mute: OFF }  # Undertow bass
 digital1: { receive_channel: 3, level: 92,  pan: 8,   reverb_send: 120, mute: OFF }  # Glass Fog pad
 digital2: { receive_channel: 4, level: 88,  pan: 18,  reverb_send: 127, mute: OFF }  # Ion Bell
-analog3:  { mute: MUTE }
+analog3:  { receive_channel: 5, level: 105, pan: -10, reverb_send: 100, mute: OFF }  # Brass Swell, 2nd note
+analog4:  { receive_channel: 6, level: 105, pan: -10, reverb_send: 100, mute: OFF }  # Brass Swell, 3rd note
+digital3: { mute: MUTE }
 ```
 
+Each analog part plays one note at a time, so a three-note brass chord needs three
+analog parts: analog 3 and 4 play the same tone as analog 1 (the file gives them
+`analog3_tone: *brass_swell`, a YAML alias of the analog 1 tone), and the demo
+sends each note of the chord to its own channel.
 (The real file writes these as indented blocks; both YAML styles work.) The
 bass keeps a low reverb send so the low end stays tight.
 
@@ -763,7 +769,7 @@ built to show each part:
 - **Bass (channel 2)** holds whole notes for the first half, then pulses on every
   beat (`[16, G1, 0.9]`, `[17, G1, 0.9]` ...). Lengths of 0.9 leave a small gap
   so each note retriggers the envelope.
-- **Brass (channel 1)** enters at bar 3 (beat 8) and gets louder each chord
+- **Brass (channels 1, 5 and 6, one per chord note)** enters at bar 3 (beat 8) and gets louder each chord
   (velocity 96, 104, 110, 118). Because the brass tone has
   `filter_env_velocity_sens: 25`, the louder chords are also brighter.
 - **Bell (channel 4)** plays a short melody on top, with off-beat notes like

@@ -1,6 +1,6 @@
 # Le JD-XA, le MIDI et `jdxa` : guide pour créer et jouer des sons
 
-*[English version](GUIDE.md)*
+*[English version](GUIDE.md)* · *[Créer des sons et des morceaux multipistes](GUIDE-SONS-ET-MORCEAUX.fr.md)*
 
 Ce guide explique comment l'outil `jdxa` communique avec le Roland JD-XA, et
 comment s'en servir pour concevoir de nouveaux sons sous forme de fichiers de
@@ -551,7 +551,7 @@ les valeurs dans le fichier YAML.
 ### Exemple détaillé : comment Neon Rain est construit
 
 [`patches/neon-rain/neon-rain.yaml`](../patches/neon-rain/neon-rain.yaml) est un
-programme à quatre parties. C'est un bon modèle, car il montre chaque niveau du
+programme à quatre sons. C'est un bon modèle, car il montre chaque niveau du
 format.
 
 **Programme et effets.** Il nomme le programme, règle le tempo utilisé par la
@@ -573,9 +573,15 @@ analog1:  { receive_channel: 1, level: 105, pan: -10, reverb_send: 100, mute: OF
 analog2:  { receive_channel: 2, level: 112, pan: 0,   reverb_send: 25,  mute: OFF }  # basse Undertow
 digital1: { receive_channel: 3, level: 92,  pan: 8,   reverb_send: 120, mute: OFF }  # nappe Glass Fog
 digital2: { receive_channel: 4, level: 88,  pan: 18,  reverb_send: 127, mute: OFF }  # Ion Bell
-analog3:  { mute: MUTE }
+analog3:  { receive_channel: 5, level: 105, pan: -10, reverb_send: 100, mute: OFF }  # Brass Swell, 2e note
+analog4:  { receive_channel: 6, level: 105, pan: -10, reverb_send: 100, mute: OFF }  # Brass Swell, 3e note
+digital3: { mute: MUTE }
 ```
 
+Chaque partie analogique ne joue qu'une note à la fois : un accord de cuivres à trois
+notes demande donc trois parties analogiques. Analog 3 et 4 jouent le même tone
+qu'analog 1 (le fichier leur donne `analog3_tone: *brass_swell`, un alias YAML du
+tone d'analog 1), et la démo envoie chaque note de l'accord sur son propre canal.
 (Le vrai fichier les écrit sous forme de blocs indentés ; les deux styles YAML
 fonctionnent.) La basse garde un faible envoi réverb pour que le bas du spectre
 reste net.
@@ -796,7 +802,7 @@ mesures chacun), écrite pour mettre en valeur chaque partie :
 - **La basse (canal 2)** tient des rondes pendant la première moitié, puis
   pulse sur chaque temps (`[16, G1, 0.9]`, `[17, G1, 0.9]`...). Les durées de
   0,9 laissent un petit silence pour que chaque note redéclenche l'enveloppe.
-- **Les cuivres (canal 1)** entrent à la mesure 3 (temps 8) et jouent chaque
+- **Les cuivres (canaux 1, 5 et 6, un par note de l'accord)** entrent à la mesure 3 (temps 8) et jouent chaque
   accord plus fort (vélocité 96, 104, 110, 118). Comme le tone de cuivres a
   `filter_env_velocity_sens: 25`, les accords plus forts sont aussi plus
   brillants.

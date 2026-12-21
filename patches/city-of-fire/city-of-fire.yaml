@@ -1,0 +1,428 @@
+# City of Fire: a vast, slow program that imitates the kinds of sound heard in
+# Vangelis's "Main Titles" (Blade Runner): blazing CS-80-style brass swells, deep
+# booming drums, wide strings, falling sparkles and a huge reverb.
+# Programmed from general knowledge of the piece, not from the recording.
+# Original sound design; not a copy of any existing patch.
+#
+#   jdxa send patches/city-of-fire/city-of-fire.yaml -v   # load the sound
+#   jdxa play patches/city-of-fire/song.yaml              # load it and play the song
+#
+# It edits the temporary program only. Press WRITE on the JD-XA to keep it.
+#
+# Parts and MIDI channels:
+#   ch 1  analog 1   "Titan Brass"   the CS-80-style brass
+#   ch 2  analog 2   "Thunder Drum"  deep boom (play it around G1)
+#   ch 3  digital 1  "City Strings"  wide strings with a hint of choir
+#   ch 4  digital 2  "Spark Fall"    glittering runs
+#   ch 5  digital 3  "Under City"    low drone
+#   ch 6  digital 4  "Sky Traffic"   distant glides, one note at a time
+#   ch 7  analog 3   "Titan Brass"   second note of the brass chords
+#   ch 8  analog 4   "Titan Brass"   third note of the brass chords
+# Analog parts play one note each, so a three-note brass chord needs analog 1, 3 and 4.
+
+name: City of Fire
+
+program: { level: 100, tempo: 60 }
+reverb: { switch: ON, level: 124 }
+delay: { switch: ON, level: 48 }
+
+# --- Part settings ------------------------------------------------------------
+
+analog1: { receive_channel: 1, level: 108, pan: 0, octave_shift: 0, reverb_send: 115, mute: OFF }
+analog2: { receive_channel: 2, level: 118, pan: 0, octave_shift: 0, reverb_send: 100, mute: OFF }
+digital1: { receive_channel: 3, level: 84, pan: 0, octave_shift: 0, reverb_send: 118, mute: OFF }
+digital2: { receive_channel: 4, level: 72, pan: 16, octave_shift: 0, reverb_send: 127, mute: OFF }
+digital3: { receive_channel: 5, level: 92, pan: 0, octave_shift: 0, reverb_send: 45, mute: OFF }
+digital4: { receive_channel: 6, level: 64, pan: -24, octave_shift: 0, legato: TONE, portamento: TONE, portamento_time: 128, reverb_send: 127, mute: OFF }
+# Each analog part plays one note at a time, so the brass chords are shared out over
+# analog 1, 3 and 4, which all play the same Titan Brass tone (see the end of the file).
+analog3: { receive_channel: 7, level: 108, pan: 0, octave_shift: 0, reverb_send: 115, mute: OFF }
+analog4: { receive_channel: 8, level: 108, pan: 0, octave_shift: 0, reverb_send: 115, mute: OFF }
+
+# --- Analog 1: Titan Brass ----------------------------------------------------
+
+analog1_tone: &titan_brass
+  name: Titan Brass
+  unison_switch: OFF
+  legato_switch: OFF
+  portamento_switch: OFF
+  osc_sync_switch: OFF
+  osc_ring_switch: OFF
+  osc_cross_modulation_depth: 0
+  lfo1_pitch_depth: 5
+  lfo1_filter_depth: 0
+  lfo1_amp_depth: 0
+  lfo2_pitch_depth: 0
+  lfo2_filter_depth: 0
+  lfo2_amp_depth: 0
+  osc1_waveform: SAW
+  osc1_pitch_coarse: 0
+  osc1_pitch_fine: -7
+  osc1_level: 118
+  osc2_waveform: SAW
+  osc2_pitch_coarse: 0
+  osc2_pitch_fine: 7
+  osc2_level: 116
+  aux_level: 4
+  aux_source: PINK
+  filter_type: LPF2
+  filter_cutoff: 36
+  filter_cutoff_keyfollow: 45
+  filter_resonance: 20
+  filter_env_velocity_sens: 35 # hit harder for a brighter blaze
+  filter_env_attack_time: 68 # the swell: higher = slower
+  filter_env_decay_time: 92
+  filter_env_sustain_level: 62
+  filter_env_release_time: 88
+  filter_env_depth: 44      # how far the brass opens up
+  filter_drive: 22
+  amp_level: 114
+  amp_level_velocity_sens: 22
+  amp_env_attack_time: 34
+  amp_env_decay_time: 88
+  amp_env_sustain_level: 112
+  amp_env_release_time: 96
+  lfo1_shape: SIN
+  lfo1_rate: 52
+  lfo1_fade_time: 82        # vibrato arrives on held notes
+  lfo1_pitch_destination: OSC1+2
+  lfo1_key_trigger: ON
+
+
+# --- Analog 2: Thunder Drum ---------------------------------------------------
+
+analog2_tone:
+  name: Thunder Drum
+  unison_switch: OFF
+  legato_switch: OFF
+  portamento_switch: OFF
+  osc_sync_switch: OFF
+  osc_ring_switch: OFF
+  osc_cross_modulation_depth: 0
+  lfo1_pitch_depth: 0
+  lfo1_filter_depth: 0
+  lfo1_amp_depth: 0
+  lfo2_pitch_depth: 0
+  lfo2_filter_depth: 0
+  lfo2_amp_depth: 0
+  osc1_waveform: SIN
+  osc1_pitch_coarse: 0
+  osc1_pitch_fine: 0
+  osc1_level: 127
+  osc1_pitch_env_attack_time: 0
+  osc1_pitch_env_decay: 40
+  osc1_pitch_env_depth: 20
+  osc2_level: 0
+  osc_pitch_env_select: OSC1
+  osc_phase_sync: ON
+  aux_level: 52             # the rumble
+  aux_source: PINK
+  filter_type: LPF2
+  filter_cutoff: 36
+  filter_cutoff_keyfollow: 0
+  filter_resonance: 8
+  filter_env_velocity_sens: 25
+  filter_env_attack_time: 0
+  filter_env_decay_time: 58
+  filter_env_sustain_level: 0
+  filter_env_release_time: 62
+  filter_env_depth: 34
+  filter_drive: 45
+  amp_level: 124
+  amp_level_velocity_sens: 40
+  amp_env_attack_time: 0
+  amp_env_decay_time: 90    # length of the boom
+  amp_env_sustain_level: 0
+  amp_env_release_time: 92
+
+
+# --- Digital 1: City Strings (pad) --------------------------------------------
+
+digital1_tone:
+  name: City Strings
+  tone_level: 106
+  mono_switch: OFF
+  legato_switch: OFF
+  portamento_switch: OFF
+  unison_switch: OFF
+  ring_switch: OFF
+  partial1_switch: ON
+  partial2_switch: ON
+  partial3_switch: ON
+  analog_feel: 55
+  tone_mfx_switch: OFF
+
+digital1_partial1:
+  osc_wave: SUPER-SAW
+  super_saw_detune: 66
+  osc_pitch: 0
+  osc_detune: 0
+  filter_mode: LPF
+  filter_slope: -24
+  filter_cutoff: 58
+  filter_cutoff_keyfollow: 30
+  filter_resonance: 10
+  filter_env_depth: 0
+  amp_level: 98
+  amp_level_velocity_sens: 20
+  amp_env_attack_time: 86
+  amp_env_decay_time: 90
+  amp_env_sustain_level: 118
+  amp_env_release_time: 104
+  amp_pan: -28
+  lfo_shape: TRI
+  lfo_rate: 11
+  lfo_fade_time: 0
+  lfo_pitch_depth: 0
+  lfo_filter_depth: 8
+  lfo_amp_depth: 0
+
+digital1_partial2:
+  osc_wave: SAW
+  osc_pitch: 0
+  osc_detune: 10
+  filter_mode: LPF
+  filter_slope: -24
+  filter_cutoff: 54
+  filter_cutoff_keyfollow: 0
+  filter_resonance: 6
+  filter_env_depth: 0
+  amp_level: 84
+  amp_level_velocity_sens: 20
+  amp_env_attack_time: 92
+  amp_env_decay_time: 90
+  amp_env_sustain_level: 116
+  amp_env_release_time: 106
+  amp_pan: 28
+  lfo_shape: SIN
+  lfo_rate: 56
+  lfo_fade_time: 0
+  lfo_pitch_depth: 2
+  lfo_filter_depth: 0
+  lfo_amp_depth: 0
+
+digital1_partial3:            # a little choir in the middle
+  osc_wave: SAW
+  osc_pitch: 0
+  osc_detune: -8
+  filter_mode: BPF
+  filter_slope: -24
+  filter_cutoff: 76
+  filter_cutoff_keyfollow: 0
+  filter_resonance: 52
+  filter_env_depth: 0
+  amp_level: 58
+  amp_level_velocity_sens: 20
+  amp_env_attack_time: 94
+  amp_env_decay_time: 90
+  amp_env_sustain_level: 114
+  amp_env_release_time: 106
+  amp_pan: 0
+  lfo_shape: SIN
+  lfo_rate: 60
+  lfo_fade_time: 0
+  lfo_pitch_depth: 2
+  lfo_filter_depth: 0
+  lfo_amp_depth: 0
+
+
+# --- Digital 2: Spark Fall ----------------------------------------------------
+
+digital2_tone:
+  name: Spark Fall
+  tone_level: 106
+  mono_switch: OFF
+  legato_switch: OFF
+  portamento_switch: OFF
+  unison_switch: OFF
+  ring_switch: OFF
+  partial1_switch: ON
+  partial2_switch: ON
+  partial3_switch: OFF
+  analog_feel: 12
+  tone_mfx_switch: OFF
+
+digital2_partial1:
+  osc_wave: SINE
+  osc_pitch: 0
+  osc_detune: 0
+  filter_mode: BYPASS
+  filter_slope: -24
+  filter_cutoff_keyfollow: 0
+  filter_resonance: 0
+  filter_env_depth: 0
+  amp_level: 100
+  amp_level_velocity_sens: 35
+  amp_env_attack_time: 0
+  amp_env_decay_time: 70
+  amp_env_sustain_level: 0
+  amp_env_release_time: 82
+  amp_pan: 0
+  lfo_shape: RND
+  lfo_rate: 72
+  lfo_fade_time: 0
+  lfo_pitch_depth: 0
+  lfo_filter_depth: 0
+  lfo_amp_depth: 0
+
+digital2_partial2:            # metallic glitter
+  osc_wave: SQR
+  osc_pitch: 19
+  osc_detune: 13
+  filter_mode: HPF
+  filter_slope: -24
+  filter_cutoff: 90
+  filter_cutoff_keyfollow: 0
+  filter_resonance: 0
+  filter_env_depth: 0
+  amp_level: 34
+  amp_level_velocity_sens: 40
+  amp_env_attack_time: 0
+  amp_env_decay_time: 50
+  amp_env_sustain_level: 0
+  amp_env_release_time: 68
+  amp_pan: 0
+  lfo_shape: SIN
+  lfo_rate: 60
+  lfo_fade_time: 0
+  lfo_pitch_depth: 0
+  lfo_filter_depth: 0
+  lfo_amp_depth: 0
+
+
+# --- Digital 3: Under City (drone) --------------------------------------------
+
+digital3_tone:
+  name: Under City
+  tone_level: 106
+  mono_switch: OFF
+  legato_switch: OFF
+  portamento_switch: OFF
+  unison_switch: OFF
+  ring_switch: OFF
+  partial1_switch: ON
+  partial2_switch: ON
+  partial3_switch: OFF
+  analog_feel: 40
+  tone_mfx_switch: OFF
+
+digital3_partial1:
+  osc_wave: SAW
+  osc_pitch: 0
+  osc_detune: -6
+  filter_mode: LPF
+  filter_slope: -24
+  filter_cutoff: 36
+  filter_cutoff_keyfollow: 0
+  filter_resonance: 18
+  filter_env_depth: 0
+  amp_level: 104
+  amp_level_velocity_sens: 20
+  amp_env_attack_time: 88
+  amp_env_decay_time: 90
+  amp_env_sustain_level: 120
+  amp_env_release_time: 100
+  amp_pan: 0
+  lfo_shape: TRI
+  lfo_rate: 7
+  lfo_fade_time: 0
+  lfo_pitch_depth: 0
+  lfo_filter_depth: 9
+  lfo_amp_depth: 0
+
+digital3_partial2:
+  osc_wave: SAW
+  osc_pitch: 0
+  osc_detune: 6
+  filter_mode: LPF
+  filter_slope: -24
+  filter_cutoff: 34
+  filter_cutoff_keyfollow: 0
+  filter_resonance: 10
+  filter_env_depth: 0
+  amp_level: 100
+  amp_level_velocity_sens: 20
+  amp_env_attack_time: 88
+  amp_env_decay_time: 90
+  amp_env_sustain_level: 120
+  amp_env_release_time: 100
+  amp_pan: 0
+  lfo_shape: SIN
+  lfo_rate: 60
+  lfo_fade_time: 0
+  lfo_pitch_depth: 0
+  lfo_filter_depth: 0
+  lfo_amp_depth: 0
+
+
+# --- Digital 4: Sky Traffic ---------------------------------------------------
+
+digital4_tone:
+  name: Sky Traffic
+  tone_level: 106
+  mono_switch: ON
+  legato_switch: ON
+  portamento_switch: ON
+  unison_switch: OFF
+  ring_switch: OFF
+  partial1_switch: ON
+  partial2_switch: ON
+  partial3_switch: OFF
+  analog_feel: 45
+  tone_mfx_switch: OFF
+  portamento_mode: LEGATO
+  portamento_time: 84
+
+digital4_partial1:            # a thin, far-off glide
+  osc_wave: TRI
+  osc_pitch: 0
+  osc_detune: 0
+  filter_mode: LPF
+  filter_slope: -12
+  filter_cutoff: 78
+  filter_cutoff_keyfollow: 30
+  filter_resonance: 0
+  filter_env_depth: 0
+  amp_level: 92
+  amp_level_velocity_sens: 20
+  amp_env_attack_time: 80
+  amp_env_decay_time: 90
+  amp_env_sustain_level: 112
+  amp_env_release_time: 100
+  amp_pan: 0
+  lfo_shape: SIN
+  lfo_rate: 58
+  lfo_fade_time: 70
+  lfo_key_trigger: ON
+  lfo_pitch_depth: 7
+  lfo_filter_depth: 0
+  lfo_amp_depth: 0
+
+digital4_partial2:            # air rushing past
+  osc_wave: NOISE
+  osc_pitch: 0
+  osc_detune: 0
+  filter_mode: BPF
+  filter_slope: -12
+  filter_cutoff: 80
+  filter_cutoff_keyfollow: 0
+  filter_resonance: 45
+  filter_env_depth: 0
+  amp_level: 26
+  amp_level_velocity_sens: 20
+  amp_env_attack_time: 90
+  amp_env_decay_time: 90
+  amp_env_sustain_level: 100
+  amp_env_release_time: 100
+  amp_pan: 0
+  lfo_shape: TRI
+  lfo_rate: 14
+  lfo_fade_time: 0
+  lfo_pitch_depth: 0
+  lfo_filter_depth: 14
+  lfo_amp_depth: 0
+
+# --- Analog 3 and 4: copies of Titan Brass, for the chord notes ---------------
+
+analog3_tone: *titan_brass
+analog4_tone: *titan_brass

@@ -12,7 +12,10 @@
 #   ch 2  analog 2   "Undertow"     sub bass: saw + square an octave down, drive
 #   ch 3  digital 1  "Glass Fog"    super-saw pad with slow drifting filter
 #   ch 4  digital 2  "Ion Bell"     sine + bright overtone, fast decay, long tail
-# Analog 3-4 and digital 3-4 are muted so only these four sound.
+#   ch 5  analog 3   "Brass Swell"  second note of the brass chords
+#   ch 6  analog 4   "Brass Swell"  third note of the brass chords
+# Analog parts play one note each, so a three-note brass chord needs analog 1, 3 and 4.
+# Digital 3-4 are muted.
 
 name: Neon Rain
 
@@ -60,14 +63,30 @@ digital2:
   reverb_send: 127
   mute: OFF
 
-analog3: { mute: MUTE }
-analog4: { mute: MUTE }
+# Each analog part plays one note at a time, so the brass chords are shared out over
+# analog 1, 3 and 4, which all play the same Brass Swell tone (see the end of the file).
+analog3:
+  receive_channel: 5
+  level: 105
+  pan: -10
+  octave_shift: 0
+  reverb_send: 100
+  mute: OFF
+
+analog4:
+  receive_channel: 6
+  level: 105
+  pan: -10
+  octave_shift: 0
+  reverb_send: 100
+  mute: OFF
+
 digital3: { mute: MUTE }
 digital4: { mute: MUTE }
 
 # --- Analog 1: Brass Swell ----------------------------------------------------
 
-analog1_tone:
+analog1_tone: &brass_swell
   name: Brass Swell
   unison_switch: OFF
   legato_switch: OFF
@@ -236,3 +255,8 @@ digital2_partial2:            # inharmonic-ish overtone an octave and a fifth up
   amp_env_sustain_level: 0
   amp_env_release_time: 70
   amp_pan: 14
+
+# --- Analog 3 and 4: copies of Brass Swell, for the chord notes ---------------
+
+analog3_tone: *brass_swell
+analog4_tone: *brass_swell
